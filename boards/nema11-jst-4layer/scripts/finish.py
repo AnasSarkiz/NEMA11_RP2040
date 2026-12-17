@@ -41,7 +41,7 @@ def merge(S):
   return out
 S=merge(S)
 line=lambda s:LineString([(s[3],s[4]),(s[5],s[6])])
-heads=[Point(x,y).buffer(2.47) for x in(-11.5,11.5) for y in(-11.5,11.5)]
+heads=[Point(x,-11.5).buffer(2.8,64) for x in(-11.5,11.5)]
 G=[[(g,n) for g,ls,n,*_ in pads if l in ls]+[(Point(x,y).buffer(.225),n) for n,x,y in V] for l in range(4)]
 prio=['BUCK_SW','LOGIC_IN','PD_VBUS','VBULK','A_PLUS','A_MINUS','B_PLUS','B_MINUS','SENSE1','SENSE2','DATA_VBUS','PD_VHV','GND','V3V3','V1V1','VCP','CP1','CP2','BUCK_BST']
 for n in prio:
@@ -51,7 +51,7 @@ for n in prio:
     O=[g for g,m in G[l] if m!=n]+[line(s).buffer(s[2]/2) for s in S if s[1]==l and s[0]!=n]; t=STRtree(O)
     for s in mine:
       L=line(s); d=min([L.distance(O[k]) for k in t.query(L.buffer(.6))]+[.6]); m=min([L.distance(h) for h in np])
-      e=12.3-max(abs(v) for v in L.bounds); h=min([L.distance(k) for k in heads]) if l==3 else 9
+      e=12.3-max(abs(v) for v in L.bounds); h=min([L.distance(k) for k in heads])
       w=min(2*(d-.155),2*(m-.205),2*(e-.3),2*h,MAXW[n]); w=math.floor(w*20+1e-6)/20
       if w>s[2]: s[2]=round(w,2)
 # stitching

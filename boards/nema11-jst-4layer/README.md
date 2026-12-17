@@ -11,17 +11,16 @@ NEMA11 version of [NEMA14 JST v0.1.22](https://github.com/AnasSarkiz/NEMA14_RP20
 | Board | 31.4 × 31.4 mm | **24.6 × 24.6 mm** |
 | Motor face | 35 mm | 28.2 mm |
 | USB-C spacing | 12.85 mm, off centre by 1.675 mm | **12.85 mm, centred** (x = ±6.425) |
-| Assembly | top only, 97 parts | both sides: 35 top, 62 bottom |
-| Trace length | 2135 mm | 773 mm |
-| Vias | 321 | 206 (51 are ground stitching) |
+| Assembly | top only, 97 parts | both sides: 33 top, 64 bottom |
+| Trace length | 2135 mm | 792 mm |
+| Vias | 321 | 207 (55 are ground stitching) |
 
 ## Mechanics
 
-* **Motor screws: 4 × M2.5 at (±11.5, ±11.5), with their heads under the board.** Two USB-C shells at 12.85 mm are 21.79 mm wide, and only 20.5 mm is free between two M2.5 shanks 23 mm apart. Full-height screws at the port edge are therefore impossible.
-  * Screw the enclosure base to the motor first, then fit the board above the heads. The board must come out to reach the screws.
-  * There are no corner notches and no mounting holes. The enclosure holds the board by its edges.
-  * Bottom keepout: 2.45 mm radius around each screw axis (4.5 mm head + 0.2 mm). It has no parts, traces, vias or ground fill. **The exception is one USB shell leg (GND) per port corner, which sits above a head.** Leave an air gap or add insulation there.
-  * Suggested starting point: at least 3.5 mm from the surface the board sits over to the board's underside. Confirm it against the real screw heads, the buzzer height and the USB leg length.
+* **Two M2.5 motor screws at (−11.5, −11.5) and (+11.5, −11.5), on the edge opposite the USB ports.** They are full height, with a 2.5 mm radius notch in the board around each.
+  * NEMA14 uses a diagonal pair. Here a diagonal would put one screw at the port edge, where it cannot fit: the two USB-C shells are 21.79 mm wide, and only 20.5 mm is free between two M2.5 shanks 23 mm apart.
+  * Keepout: 2.8 mm radius around each axis on all layers. No copper, vias or parts. It allows a 4.5 mm screw head with 0.25 mm to the board.
+  * Nothing holds the enclosure down at the USB edge. **Give the enclosure a lip or hook there.** The other two motor bolts stay as the manufacturer fitted them.
 * **USB-C:** both shells overhang the edge by 0.72 mm, the same as NEMA14. DATA is at −X and POWER at +X.
 * **Motor connector:** on the −X edge (on NEMA14 it is at +X).
 * **AS5600 (DNP):** bottom side, centred on the shaft. Check the magnet gap against the bottom-side part heights before using it.
@@ -31,9 +30,10 @@ NEMA11 version of [NEMA14 JST v0.1.22](https://github.com/AnasSarkiz/NEMA14_RP20
 
 ![All four layers](artifacts/layers.png)
 
-* Inner 1 is one unbroken ground plane. About 16 mm of traces cross it.
-* A4988: 10 vias in its thermal pad, sense resistors directly under the SENSE pins, NTC under the driver.
-* RP2040 decoupling capacitors are within 2 mm of their pins, many directly underneath.
+* Inner 1 is one unbroken ground plane. About 27 mm of traces cross it.
+* A4988: 10 vias in its thermal pad, sense resistors under the SENSE pins, NTC under the driver.
+* RP2040 decoupling capacitors are within 2.0 mm of their pins, many directly underneath.
+* USB D− is about 10 mm longer than D+. That is fine at full speed (12 Mbit/s).
 * Power traces are 0.3–0.6 mm wherever there is room, with short 0.15–0.25 mm necks at fine-pitch pads.
 
 ## Checks
@@ -49,9 +49,9 @@ NEMA11 version of [NEMA14 JST v0.1.22](https://github.com/AnasSarkiz/NEMA14_RP20
 | Schematic, netlist and BOM against v0.1.22 | identical |
 | 3D model poses | same models; bottom-side rotation matches the 67 comparable parts posed by tscircuit on the two-layer board |
 
-Native `@tscircuit/checks` 0.0.286 leaves 47 findings, all expected:
+Native `@tscircuit/checks` 0.0.286 leaves 44 findings, all expected:
 
-* 43 vias in pads. They include the thermal vias and need filled, capped vias.
+* 40 vias in pads. They include the thermal vias and need filled, capped vias.
 * 2 USB-C overhangs (by design).
 * 2 courtyard overlaps between bottom-side 0402-size parts and J_DATA's shell legs. The pads are at least 0.217 mm apart.
 
@@ -66,7 +66,7 @@ Native `@tscircuit/checks` 0.0.286 leaves 47 findings, all expected:
 | Vias | 0.3 mm hole, 0.45 mm pad |
 | Assembly | **Standard PCBA, both sides** |
 
-* Two-sided assembly needs Standard PCBA, which needs edge rails and has a 70 × 70 mm minimum size. Order it panelised or let JLCPCB add rails, and keep rails off the USB edge.
+* Two-sided assembly needs Standard PCBA, which needs edge rails and has a 70 × 70 mm minimum size. Order it panelised or let JLCPCB add rails, and keep rails off the USB edge and the notches.
 * Stock on JLCPCB, 2026-12-17: CH224A 45,727; BZX884-B5V6 21,429; BZX884-B6V8 58,344. The other parts were not re-checked for this board. Check them when you order.
 * CPL rotations for bottom parts are given as seen from below. Check them in the JLCPCB preview, above all U_PD, U_FLASH, U_ESD, Q_BULK and the diodes.
 

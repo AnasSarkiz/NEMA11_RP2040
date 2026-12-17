@@ -7,7 +7,9 @@ from shapely import affinity
 sys.path.insert(0,'scripts')
 from geom import load,maps
 SRC='baseline/nema14-jst-0.1.22.circuit.json'
-LN=['top','inner1','inner2','bottom']; HB=12.3; S=11.5; KR=2.45
+LN=['top','inner1','inner2','bottom']; HB=12.3; S=11.5; KR=2.8; NR=2.5  # keepout and notch radius around each screw axis
+a0=math.degrees(math.asin(.8/NR)); arc=lambda sx,a,b,n=24:[(sx*(S-NR*math.cos(math.radians(a+(b-a)*i/n))),-S+NR*math.sin(math.radians(a+(b-a)*i/n))) for i in range(n+1)]
+OUTL=arc(-1,90+a0,-a0)+arc(1,-a0,90+a0)+[(HB,HB),(-HB,HB)]
 d=load(SRC); src,pc,cid,sp,pp,net=maps(d)
 pl={l.split()[0]:(float(l.split()[1]),float(l.split()[2]),int(l.split()[3]),int(l.split()[4])) for l in open(sys.argv[1])}
 key={e['name']:e['subcircuit_connectivity_map_key'] for e in d if e['type']=='source_net'}
@@ -39,7 +41,7 @@ for e in d:
   if t=='pcb_solder_paste' and not c:
     c=min(pads,key=lambda p:(p.get('x',99)-e['x'])**2+(p.get('y',99)-e['y'])**2)['pcb_component_id']; e['pcb_component_id']=c
   if t=='pcb_board':
-    e.update(width=2*HB,height=2*HB,outline=[dict(x=x*HB,y=y*HB) for x,y in((-1,-1),(1,-1),(1,1),(-1,1))],min_trace_width=.15)
+    e.update(width=2*HB,height=2*HB,outline=[dict(x=round(x,4),y=round(y,4)) for x,y in OUTL],min_trace_width=.15)
   if c and (t.startswith('pcb_') or t=='cad_component'):
     f,ang,flip=T(c); X,Y,r,b=pl[pc[c]]
     if t=='pcb_component':
@@ -155,14 +157,14 @@ for n in sorted(set(segs)|set(vias)):
     tid+=1; out.append(tr)
   for x,y in sorted(set((R(a),R(b)) for a,b in vias[n])):
     out.append(dict(type='pcb_via',pcb_via_id=f'nema11_via_{tid}',x=x,y=y,outer_diameter=.45,hole_diameter=.3,layers=LN,topmost_drill_layer='top',bottommost_drill_layer='bottom',through_hole=True,tented_on_top=True,tented_on_bottom=True,**base)); tid+=1
-# ---- keepouts over the screw heads (bottom)
-for i,(x,y) in enumerate(((-S,-S),(S,-S),(S,S),(-S,S))):
-  out.append(dict(type='pcb_keepout',pcb_keepout_id=f'pcb_keepout_{i}',layers=['bottom'],shape='circle',allow_placements=True,radius=KR,center=dict(x=x,y=y),subcircuit_id=SUB,description='M2.5 motor screw head under the board'))
+# ---- keepouts around the two screw columns
+for i,(x,y) in enumerate(((-S,-S),(S,-S))):
+  out.append(dict(type='pcb_keepout',pcb_keepout_id=f'pcb_keepout_{i}',layers=['top','bottom'],shape='circle',allow_placements=True,radius=KR,center=dict(x=x,y=y),subcircuit_id=SUB,description='M2.5 motor screw column and head'))
 # ---- port labels (bottom, knockout) and silkscreen kept off pads
 sys.path.insert(0,'scripts')
 import silkclip
 out=[e for e in out if not(e['type']=='pcb_silkscreen_text' and e['text']=='U_ENCODER') and not(e['type'].startswith('pcb_silkscreen') and (not e.get('pcb_component_id') or pc.get(e['pcb_component_id'],'').startswith('TP_')))]
-for i,(tx,x,y) in enumerate((('POWER',6.425,9.9),('DATA',-6.425,9.9))):
+for i,(tx,x,y) in enumerate((('POWER',6.425,9.4),('DATA',-6.425,9.4))):
   out.append(dict(type='pcb_silkscreen_text',pcb_silkscreen_text_id=f'port_label_{i}',anchor_alignment='center',anchor_position=dict(x=x,y=y),font='tscircuit2024',font_size=.9,layer='bottom',text=tx,ccw_rotation=0,pcb_component_id=None,subcircuit_id=SUB,is_knockout=True,knockout_padding=dict(left=.2,right=.2,top=.2,bottom=.2)))
 bx=silkclip.pad_boxes(out)
 for e in out: # move pin-1 dots off pads instead of dropping them
@@ -195,7 +197,7 @@ for n_,tx in (('TP_BOOT','BOOT'),('TP_RUN','RUN'),('TP_SWDIO','DIO'),('TP_SWCLK'
           x,y=X+ix*.05,Y+iy*.05; D=math.hypot(ix,iy)*.05
           if best and best[0]<=D+(.8-s)*6: continue
           if max(abs(x)+hw,abs(y)+hh)>12.0: continue
-          if any(math.hypot(max(abs(x-u)-hw,0),max(abs(y-v)-hh,0))<2.3 for u in(-S,S) for v in(-S,S)): continue
+          if any(math.hypot(max(abs(x-u)-hw,0),max(abs(y-v)-hh,0))<2.9 for u in(-S,S) for v in(-S,)): continue
           if any(q[0]=='bottom' and abs(q[1]-x)<q[3]+hw+.08 and abs(q[2]-y)<q[4]+hh+.08 for q in bx+placed): continue
           if any(math.hypot(x-pl[m][0],y-pl[m][1])<D for m in pl if m.startswith('TP_') and m!=n_): continue
           R_=box(x-hw-.12,y-hh-.12,x+hw+.12,y+hh+.12)
@@ -222,7 +224,7 @@ for layer in LN:
   clear=.2
   A=box(-HB+.3,-HB+.3,HB-.3,HB-.3)
   cut=[g.buffer(clear,8) for g in copper(layer,True)]+holes
-  if layer=='bottom': cut+=[Point(x*S,y*S).buffer(KR+.03,32) for x in(-1,1) for y in(-1,1)]
+  cut+=[Point(x*S,-S).buffer(KR+.02,48) for x in(-1,1)]
   A=A.difference(unary_union(cut)).buffer(-.1,8).buffer(.1,8).simplify(.004)
   if layer in('top','bottom'): # direct contact to pads is fine for vias; pads get solid connection only through existing traces: keep thermal gap
     g=[q.buffer(.2,8) for e,pn,q in padinfo if pn=='GND' and layer in player(e) and not(pc[e['pcb_component_id']].startswith('U_') and q.area>2)]

@@ -44,6 +44,6 @@ for s,m in(('F_SilkScreen','F_Mask'),('B_SilkScreen','B_Mask')):
 def view(cu,mask,silk,flip):
   im=np.zeros((n,n,3),np.uint8)+255; b=slice(50,n-50); im[b,b]=(45,95,30); c=R[cu]>0; im[c]=(60,125,45); im[rast(mask+'.gbr')>0]=(90,200,235); im[rast(silk+'.gbr')>0]=(255,255,255); e=int(.5*PX)
   for x,y in hits: pass
-  im[:e]=255;im[-e:]=255;im[:,:e]=255;im[:,-e:]=255
+  ed=rast('Edge_Cuts.gbr'); o=cv2.floodFill((1-ed).copy(),None,(0,0),2)[1]; im[o==2]=255
   return im[:,::-1] if flip else im
 cv2.imwrite('artifacts/gerber-readback.png',cv2.resize(np.hstack([view('F_Cu','F_Mask','F_SilkScreen',False),view('B_Cu','B_Mask','B_SilkScreen',True)]),None,fx=.36,fy=.36,interpolation=cv2.INTER_AREA))

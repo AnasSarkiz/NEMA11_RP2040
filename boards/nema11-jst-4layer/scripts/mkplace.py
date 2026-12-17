@@ -20,7 +20,7 @@ def pin(s):
   for k,p in enumerate(c['pads']):
     if p['pin']==b: return N[a],k
   raise Exception(s)
-BIG={'U_MCU':.4,'U_DRV':.32,'U_FLASH':.2,'U_PD':.22,'U_ESD':.2,'J_PD':.15,'J_DATA':.15,'J_MOTOR':.2}
+BIG={'U_MCU':.5,'U_DRV':.42,'U_FLASH':.2,'U_PD':.22,'U_ESD':.2,'J_PD':.15,'J_DATA':.15,'J_MOTOR':.2}
 L=[]
 L.append(str(len(C)))
 for i,c in enumerate(C):

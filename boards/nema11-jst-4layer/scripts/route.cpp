@@ -18,7 +18,7 @@ void commit(Route&r){mkc++;auto tr=[&](int c,int l,int w){for(int k=0;k<2;k++)st
  for(int v:r.v){for(int l=0;l<NL;l++)for(int k=0;k<2;k++)stamp(v,dVT[k],mkA[k][l],r.cT[k][l]);stamp(v,dVV,mkV,r.cV);}
  for(int k=0;k<2;k++)for(int l=0;l<NL;l++)for(int c:r.cT[k][l])occT[k][l][c]++;for(int c:r.cV)occV[c]++;r.done=true;}
 void rip(Route&r){if(r.done){for(int k=0;k<2;k++)for(int l=0;l<NL;l++){for(int c:r.cT[k][l])occT[k][l][c]--;r.cT[k][l].clear();}for(int c:r.cV)occV[c]--;r.cV.clear();}r.s.clear();r.v.clear();r.done=false;r.fail=0;}
-F pf=.5;vector<F>g;vector<int>from;vector<uint8_t>nw,cl;vector<int>ep_;int epoch=0;
+F pf=.5;bool quietf=false;F PFCAP=40;vector<F>g;vector<int>from;vector<uint8_t>nw,cl;vector<int>ep_;int epoch=0;
 D I1=7,VC=.9,VP=12;
 int conf(Route&r){int n=0;for(auto&s:r.s){int dx=s.b%N-s.a%N,dy=s.b/N-s.a/N,m=max(abs(dx),abs(dy));int st=((dy>0)-(dy<0))*N+(dx>0)-(dx<0);for(int i=0;i<=m;i++){int c=s.a+i*st;if(occT[s.w][s.l][c]>1){n++;hist[s.l][c]+=.35;}}}for(int v:r.v)if(occV[v]>1){n+=3;hV[v]+=.7;for(int l=0;l<NL;l++)hist[l][v]+=.1;}return n;}
 void routeNet(int ni,mt19937&rg){Net&t=T[ni];Route&r=RT[ni];rip(r);int nid=ni+1;bool gnd=t.n=="GND";
@@ -50,7 +50,7 @@ void routeNet(int ni,mt19937&rg){Net&t=T[ni];Route&r=RT[ni];rip(r);int nid=ni+1;
    for(int d=0;d<8;d++){static const int dx[]={1,1,0,-1,-1,-1,0,1},dy[]={0,1,1,1,0,-1,-1,-1};int x=X+dx[d],y=Y+dy[d];if(x<0||y<0||x>=N||y>=N)continue;int m=y*N+x,u=l*NC+m;uint8_t w=0;F tc=tcost(l,m,w);if(tc<0)continue;F ng=g[c]+tc*((d&1)?.0707f:.05f);if(ep_[u]!=epoch||ng<g[u]-1e-6){ep_[u]=epoch;g[u]=ng;from[u]=c;nw[u]=w;q.push({ng+h(m),u});}}
    int s=stV[k];if((s==0||s==nid)&&!hole[k]){D vb=VC*(viaPad[k]==1?VP:viaPad[k]==2?.5:1);F vc=vb*(1+pf*occV[k])*(1+hV[k]);for(int z=0;z<NL;z++)if(z!=l){if(gnd&&z!=1)continue;int u=z*NC+k;F ng=g[c]+vc;if(ep_[u]!=epoch||ng<g[u]-1e-6){ep_[u]=epoch;g[u]=ng;from[u]=c;nw[u]=0;q.push({ng+h(k),u});}}}
   }
-  if(end<0){r.fail++;if(gnd){con[pickg]=1;left--;continue;}break;}
+  if(end<0){if(!quietf)printf("unreachable %s %s\n",t.n.c_str(),gnd?P[t.p[pickg]].n.c_str():"");r.fail++;if(gnd){con[pickg]=1;left--;continue;}break;}
   int c=end;while(from[c]>=0){int p=from[c];if(p/NC!=c/NC){r.v.push_back(c%NC);addHole(c%NC);for(int l=0;l<NL;l++)addTree(l*NC+c%NC);}else{ // width: min of both ends
      int w=min(nw[c],wc?(uint8_t)(from[p]<0||from[p]/NC!=p/NC? nw[c]:nw[p]):(uint8_t)0);
      r.s.push_back({p%NC,c%NC,c/NC,w});addTree(c);}addTree(p);c=p;}
@@ -59,11 +59,11 @@ void routeNet(int ni,mt19937&rg){Net&t=T[ni];Route&r=RT[ni];rip(r);int nid=ni+1;
  }
  for(int c:gs)goal[c]=-1;commit(r);}
 int main(int ac,char**av){ifstream f(av[1]);int n;f>>n;T.resize(n);for(auto&t:T)f>>t.n>>t.wide;f>>n;P.resize(n);for(int i=0;i<n;i++){auto&p=P[i];f>>p.net>>p.side>>p.x>>p.y>>p.w>>p.h>>p.tw>>p.th>>p.ep>>p.n;if(p.net>=0)T[p.net].p.push_back(i);}f>>n;H.resize(n);for(auto&h:H)f>>h[0]>>h[1]>>h[2];f>>n;EV.resize(n);for(auto&h:EV)f>>h[0]>>h[1];
- int maxit=atoi(av[3]);int sd=ac>4?atoi(av[4]):1;
+ int maxit=atoi(av[3]);int sd=ac>4?atoi(av[4]):1;if(ac>6)PFCAP=atof(av[6]);
  for(int a=0;a<2;a++){for(int b=0;b<2;b++)dTT[a][b]=disc(HW[a]+HW[b]+CL+M);dTV[a]=disc(HW[a]+VR+CL+M);dVT[a]=dTV[a];}dVV=disc(2*VR+CL+M);
  for(int k=0;k<2;k++)for(int l=0;l<NL;l++)mkA[k][l].assign(NC,0);mkV.assign(NC,0);
  for(int c=0;c<NC;c++){D x=cx(c),y=cy(c),e=HB-max(fabs(x),fabs(y));for(int l=0;l<NL;l++)for(int k=0;k<2;k++)if(e<.25+HW[k]-1e-6)stT[k][l][c]=-1;if(e<.25+VR-1e-6)stV[c]=-1;
-  D hd=hypot(fabs(x)-11.5,fabs(y)-11.5);for(int k=0;k<2;k++)if(hd<2.45+HW[k])stT[k][3][c]=-1;if(hd<2.45+VR)stV[c]=-1;
+  D hd=hypot(fabs(x)-11.5,y+11.5);for(int l=0;l<NL;l++)for(int k=0;k<2;k++)if(hd<2.8+HW[k])stT[k][l][c]=-1;if(hd<2.8+VR)stV[c]=-1;
   for(auto&h:H){D d=hypot(x-h[0],y-h[1])-h[2]/2;for(int l=0;l<NL;l++)for(int k=0;k<2;k++)if(d<.2+HW[k])stT[k][l][c]=-1;if(d<.25+VR)stV[c]=-1;}}
  for(auto&p:P){int nid=p.net>=0?p.net+1:-1;D R=.8;int a=max(0.,floor((p.x-p.w/2-R+HB)/G)),b=min(N-1.,ceil((p.x+p.w/2+R+HB)/G)),c0=max(0.,floor((p.y-p.h/2-R+HB)/G)),d=min(N-1.,ceil((p.y+p.h/2+R+HB)/G));
   for(int y=c0;y<=d;y++)for(int x=a;x<=b;x++){int c=y*N+x;D q=rd(cx(c),cy(c),p);for(int l=0;l<NL;l++)if(p.side==2||(p.side==0&&l==0)||(p.side==1&&l==3))for(int k=0;k<2;k++)if(q<CL+HW[k]+M)own(stT[k][l][c],nid);if(q<CL+VR+M)own(stV[c],nid);if(q<VR+.0){if(p.ep)viaPad[c]=2;else if(p.net>=0&&viaPad[c]!=2)viaPad[c]=1;}if(p.side==2&&q<.2)stV[c]=-1;}}
@@ -76,7 +76,7 @@ int main(int ac,char**av){ifstream f(av[1]);int n;f>>n;T.resize(n);for(auto&t:T)
   D el=chrono::duration<D>(chrono::steady_clock::now()-t0).count();
   if(it%10==0||nb==0||it==maxit-1){printf("it %d t %.0f rerouted %d bad %d conf %d fail %d len %.0f vias %d pf %.1f%s\n",it,el,re,nb,cf,fl,len,vias,pf,nb<14?who.c_str():"");fflush(stdout);}
   if(cf+1000*fl<bestc){bestc=cf+1000*fl;dump();}
-  if(!nb)break;pf=min(pf*1.12,40.);shuffle(o.begin(),o.end(),rg);if(ac>5&&el>atof(av[5]))break;
+  if(!nb)break;quietf=true;pf=min(pf*1.12f,PFCAP);shuffle(o.begin(),o.end(),rg);if(ac>5&&el>atof(av[5]))break;
  }
  printf("best %d\n",bestc);
  if(bestc==0){memset(hist,0,sizeof hist);memset(hV,0,sizeof hV);pf=500;VP=40;I1=12;

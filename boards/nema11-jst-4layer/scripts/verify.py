@@ -51,7 +51,7 @@ V=[(e['x'],e['y'],e['hole_diameter']) for e in d if e['type']=='pcb_via']
 H=[Point(x,y).buffer(h/2) for x,y,h in V]+[LineString([(e['x'],e['y']-(e['hole_height']-e['hole_width'])/2),(e['x'],e['y']+(e['hole_height']-e['hole_width'])/2)]).buffer(e['hole_width']/2) for e in d if e['type']=='pcb_plated_hole']+[Point(e['x'],e['y']).buffer(e['hole_diameter']/2) for e in d if e['type']=='pcb_hole']
 hh=min((H[a].distance(H[b]),a,b) for a in range(len(H)) for b in range(a)); print('min hole-hole',round(hh[0],3),'vias',len(V))
 np=[H[-k-1] for k in range(sum(e['type']=='pcb_hole' for e in d))]; print('min NPTH-copper',round(min(n.distance(g) for n in np for g in G),3))
-W=max(e['width'] for e in d if e['type']=='pcb_board')/2; print('min copper-edge',round(min(W-max(abs(v) for v in g.bounds) for g in G),3))
+B=Polygon([(p['x'],p['y']) for p in next(e for e in d if e['type']=='pcb_board')['outline']]); print('outline valid',B.is_valid,'area',round(B.area,1),'copper inside',all(B.contains(g) for g in G),'min copper-edge',round(min(B.exterior.distance(g) for g in G),3))
 vip=[(i[3],j[3]) for a,i in enumerate(I) if i[4]=='via' for b in tree.query(i[0]) for j in[I[b]] if j[4]=='pad' and i[0].intersects(j[0])]; print('vias touching pads',len(vip),sorted({j for _,j in vip}))
-ko=[Point(x,y).buffer(2.45) for x in(-11.5,11.5) for y in(-11.5,11.5)]; print('bottom copper under heads',sorted({i[3] for i in I if 'bottom' in i[1] for k in ko if i[0].intersection(k).area>1e-4}))
+ko=[Point(x,-11.5).buffer(2.79) for x in(-11.5,11.5)]; print('copper in screw keepouts, any layer',sorted({i[3] for i in I for k in ko if i[0].intersection(k).area>1e-4}))
 print('trace length',round(sum(((a['x']-b['x'])**2+(a['y']-b['y'])**2)**.5 for e in d if e['type']=='pcb_trace' for a,b in zip(e['route'],e['route'][1:]))))

@@ -17,7 +17,7 @@ def pp(a,rings,**k):
   a.add_patch(PathPatch(Path(v,c),**k))
 COL={'top':'#c83232','inner1':'#b8860b','inner2':'#2e8b57','bottom':'#3264c8'}
 def layer(a,d,L,title,H,lim,names=True,mirror=False):
-  a.set_facecolor('white'); a.add_patch(Rectangle((-H,-H),2*H,2*H,fc='#0d2b1a',ec='k'))
+  a.set_facecolor('white'); pp(a,[[(p['x'],p['y']) for p in next(e for e in d if e['type']=='pcb_board')['outline']]],fc='#0d2b1a',ec='k')
   sc={e['source_component_id']:e['name'] for e in d if e['type']=='source_component'}
   for e in d:
     if e['type']=='pcb_copper_pour' and e['layer']==L: b=e['brep_shape'];pp(a,[[(v['x'],v['y']) for v in r['vertices']] for r in [b['outer_ring']]+b['inner_rings']],fc=COL[L],alpha=.35,lw=0)
