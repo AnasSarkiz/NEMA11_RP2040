@@ -1,0 +1,9 @@
+nets 71 split {}
+clearance violations 0 shorts 0 min 0.1537
+min trace 0.15
+min hole-hole 0.232 vias 206
+min NPTH-copper 0.2
+min copper-edge 0.25
+vias touching pads 47 ['C_BUCK_OUT1.pin1', 'C_DRV_LOGIC.pin2', 'C_FLASH.pin2', 'C_IADC_A.pin2', 'C_IO1.pin1', 'C_REF.pin2', 'C_USB.pin1', 'C_VM.pin2', 'C_VREG_IN.pin2', 'D_TVS.pin1', 'Q_STATUS_B.pin1', 'R_DM.pin1', 'R_DP.pin1', 'R_SLEEP.pin1', 'R_STATUS_PD_B.pin1', 'R_USB_DET_H.pin1', 'TH_NTC.pin2', 'U_DRV.EP', 'U_DRV.SLEEP', 'U_ENCODER.GND', 'U_ENCODER.SDA', 'U_MCU.GND', 'U_MCU.IOVDD1', 'U_MCU.IOVDD49', 'U_MCU.USB_VDD', 'U_PD.GND']
+bottom copper under heads ['J_DATA.EH1', 'J_PD.EH4']
+trace length 773
