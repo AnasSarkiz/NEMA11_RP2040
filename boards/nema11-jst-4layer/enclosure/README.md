@@ -1,4 +1,4 @@
-# NEMA11 JST enclosure, v2.2
+# NEMA11 JST enclosure, v2.3
 
 **Status: CAD only. Not printed or load-tested.** Print one set and check the fit first.
 
@@ -14,11 +14,11 @@ A two-part cap on the back of a StepperOnline 11HS12-0674S. It keeps the motor's
 * **Base to motor at the USB end:** two short bolts, hidden under the board.
 * **Lid, base and motor at the other end:** two long bolts through the board's notches.
 
-## Encoder opening
+## Open base
 
-![Encoder opening](encoder-opening.png)
+![Open base](open-base.png)
 
-The base has a 10.5 mm round hole under the AS5600, the same as the spacer tray of the NEMA14 flat-top enclosure (`studies/nema14-jst/mechanical/compact` in NEMA14_RP2040).
+The base is an open frame with no floor, following the two-piece NEMA14 v0.1.29 enclosure: a 2.2 mm rim around the edge and nothing between the encoder and the motor. The nearest plastic is 6.2 mm from the encoder. Unlike the NEMA14 frame, it keeps board supports under the USB ports and along the rear edge, and the side walls that lock the lid. All bottom test pads, BOOT included, can be reached from below before the motor is fitted.
 
 * The shaft end sits 3.0 mm below the motor's flat back, in a recess about 7 mm wide.
 * Magnet: 6 mm across, diametrically magnetised, glued centred on the shaft end. It must turn without touching the bearing ring.

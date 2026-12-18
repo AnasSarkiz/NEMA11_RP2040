@@ -10,17 +10,17 @@ MOT='../../../imports/motor/11HS12-0674S.step'
 motor=cq.importers.importStep(MOT).translate((0,0,-31.5)).rotate((0,0,0),(0,0,1),-90)
 motor_raw=cq.Workplane(obj=max(motor.solids().vals(),key=lambda s:s.Volume())); motor_body=None
 # ---- base
-ENC=5.25; OR=1.5; RIB=.20; SL=.8; HZ=-.6   # enclosure corner radius, crush-rib squeeze, lid slide travel, front bolt seat
+OPEN=O-2.2; OR=1.5; RIB=.20; SL=.8; HZ=-.6   # enclosure corner radius, crush-rib squeeze, lid slide travel, front bolt seat
 outer=lambda z0,z1:sq(O,z0,z1,OR); moto=lambda z0,z1:sq(O,z0,z1,R)
 side=lambda sx,a,b:(a,b) if sx>0 else (-b,-a)
-base=outer(0,ZT).cut(inner(FL,ZT+1))
+base=outer(0,ZT).cut(inner(FL,ZT+1)).cut(sq(OPEN,-1,FL+1,1.8))   # open frame: 2.2 mm rim and no floor, as on the NEMA14 v0.1.29 two-piece base
 for sx in(-1,1):
   base=base.union(cyl(sx*S,-S,2.8,SEAT,0.2).intersect(moto(SEAT,1)))                # rear feet
   base=base.union(cyl(sx*S,S,2.8,SEAT,0.2).intersect(moto(SEAT,1)))                 # front feet, bolted down under the board
-  base=base.union(cyl(sx*S,-S,2.75,FL,ZB).intersect(outer(0,20)))
+  base=base.union(cyl(sx*S,-S,2.75,0,ZB).intersect(outer(0,20)))
   base=base.union(cyl(sx*S,S,2.9,HZ-.2,FL+.1).intersect(outer(0,20)))
 # board supports right under the USB connectors, and along the rear edge
-base=base.union(bx(6.1,9.2,8.3,WI+.1,FL,ZB)).union(bx(-9.2,-3.0,9.2,WI+.1,FL,ZB)).union(bx(-1.2,4.1,11.6,WI+.1,FL,ZB)).union(bx(-7.5,7.5,-WI-.1,-11.5,FL,ZB))
+base=base.union(bx(6.1,9.2,8.3,WI+.1,0,ZB)).union(bx(-9.2,-3.0,9.2,WI+.1,0,ZB)).union(bx(-1.2,4.1,11.6,WI+.1,0,ZB)).union(bx(-7.5,7.5,-WI-.1,-11.5,0,ZB))
 # nubs that take the sideways and in/out play of the board
 for sx in(-1,1): base=base.union(bx(*side(sx,12.35,WI+.1),1.2,2.8,FL,ZT))
 base=base.union(bx(-1.2,1.2,12.35,WI+.1,FL,ZT)).union(bx(-5,5,-WI-.1,-12.35,FL,ZT))
@@ -30,7 +30,6 @@ for sx in(-1,1):
 base=base.cut(bx(-15,15,13.4,15,4.4,ZT+1))
 # built as relief boxes that stop short of the corner feet
 for q in((-8.6,8.6,-15,15),(-15,15,-8.8,8.6)): base=base.cut(bx(*q,-.5,.15),clean=False)
-base=base.cut(cyl(0,0,ENC,-1,FL+.1))   # encoder relief, copied from the NEMA14 flat-top spacer tray (10.5 mm through the floor)
 for k in range(4): base=base.cut(bx(-15,-WI+.1,-8.4+k*1.7,-7.5+k*1.7,2.0,4.1))
 # ---- lid
 lid=outer(ZT,TOP).edges('>Z').fillet(.7).cut(inner(ZT-1,IN))
@@ -103,4 +102,6 @@ if __name__=='__main__':
     print(n,'wall thickness: thinnest 1% of surface',round(float(np.percentile(w,1)),2),'area under 0.5 mm',f'{(w<.5).mean():.1%}',np.round(p[ri][np.argsort(w)[:4]],1).tolist())
   print('encoder/base overlap',round(vol(encoder,base),3),'magnet/base',round(vol(magnet(4),base),3),'magnet/motor',round(vol(magnet(4),mot4),3),'magnet/encoder',round(vol(magnet(4),encoder),3))
   for t in(2.5,3,4): print('  magnet',t,'mm thick: gap to chip',round(ZB-1.7-(-2.9+t),2))
-  q=base.intersect(bx(-15,15,-15,15,FL-.6,FL-.5)); print('floor area left',round(vol(q,q)/.1,0),'mm2; opening to nearest support',d(cyl(0,0,ENC,FL,FL+1),base.intersect(bx(-15,15,-15,15,FL+.2,ZB))))
+  q=base.intersect(bx(-15,15,-15,15,.6,.7)); a=vol(q,q)/.1; print('open area inside the outline',round(28.2**2-a),'mm2 =',f'{1-a/28.2**2:.0%}','encoder edge to nearest base plastic',d(encoder,base))
+  print('middle 16 x 16 mm, motor to board: plastic',round(vol(base,bx(-8,8,-8,8,-3,ZB)),4),'mm3')
+  low=min((p[0].val().BoundingBox().zmin,k) for k,p in parts.items() if p[1]!='top'); print('lowest part under the board',low,'clear of motor by',round(low[0],2))
