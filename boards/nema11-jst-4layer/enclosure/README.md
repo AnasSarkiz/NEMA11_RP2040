@@ -27,6 +27,16 @@ A two-part cap on the back of a StepperOnline 11HS12-0674S. It keeps the motor's
 
 **Measure an original rear bolt before buying anything.** The thread and length are not in the motor data. M2.5 and the drawn 21.5 mm length are assumptions. The bolts also hold the motor together, which is why the sleeves are metal.
 
+## Quick fit-test prints (`stl-simple/`)
+
+![Simple parts](simple.png)
+
+* `pcb-simple`: one piece, flat underside. A 1.6 mm sheet with plain blocks for the USB ports, the motor connector and the tallest part. It leaves out the bottom-side parts.
+* `motor-simple`: motor body, 31.5 mm, with four Ø2.8 mm holes right through. `motor-simple-short` is the last 12 mm only.
+* Real board with parts, for reference: 24.6 mm wide, 25.3 mm long including the USB overhang, 9.0 mm high.
+
+The real motor's holes are not through holes with clearance. These are only for checking fit and alignment.
+
 ## Assembly
 
 1. Load the first firmware. The BOOT pads are closed in afterwards.
