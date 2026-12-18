@@ -1,4 +1,4 @@
-# NEMA11 JST enclosure, v2.1
+# NEMA11 JST enclosure, v2.2
 
 **Status: CAD only. Not printed or load-tested.** Print one set and check the fit first.
 
@@ -13,6 +13,17 @@ A two-part cap on the back of a StepperOnline 11HS12-0674S. It keeps the motor's
 * **Lid to base at the USB end:** two tabs drop in and slide 0.8 mm towards the ports. The long bolts stop them sliding back.
 * **Base to motor at the USB end:** two short bolts, hidden under the board.
 * **Lid, base and motor at the other end:** two long bolts through the board's notches.
+
+## Encoder opening
+
+![Encoder opening](encoder-opening.png)
+
+The base has a 10.5 mm round hole under the AS5600, the same as the spacer tray of the NEMA14 flat-top enclosure (`studies/nema14-jst/mechanical/compact` in NEMA14_RP2040).
+
+* The shaft end sits 3.0 mm below the motor's flat back, in a recess about 7 mm wide.
+* Magnet: 6 mm across, diametrically magnetised, glued centred on the shaft end. It must turn without touching the bearing ring.
+* Gap to the chip with 0.1 mm of glue: 3.2 mm for a 2.5 mm thick magnet, 2.7 mm for 3 mm, 1.7 mm for 4 mm. The AS5600 wants 0.5 to 3 mm, so use 3 or 4 mm.
+* The AS5600 is not fitted by default (DNP in the board's BOM). Add it to the order to use the encoder.
 
 ## Parts
 
