@@ -1,0 +1,133 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>NEMA11 controller enclosure</title>
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="description" content="3D-printable enclosure for the NEMA11 RP2040 stepper controller. Free STL and STEP files.">
+<meta property="og:title" content="NEMA11 controller enclosure">
+<meta property="og:description" content="3D-printable enclosure for the NEMA11 RP2040 stepper controller. STL and STEP files.">
+<meta property="og:image" content="https://anassarkiz.github.io/NEMA11_RP2040/assembled.png">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='6' fill='%23d9590f'/%3E%3Ccircle cx='16' cy='16' r='7' fill='white'/%3E%3C/svg%3E">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#fff,#191a1c);--ink:light-dark(#17181b,#f1f1ee);--soft:light-dark(#55585f,#b3b5ba);--stage:light-dark(#dcdcd6,#2b2c2f);--line:light-dark(#d3d3cd,#3c3d41);--acc:#c24a08;--link:light-dark(#b04206,#ff9a5c)}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.55 "Hanken Grotesk",system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;overflow-x:clip}
+.in{max-width:1160px;margin:auto;padding-inline:max(16px,4vw)}
+h1{font-size:clamp(34px,5.4vw,52px);line-height:1.05;margin:0 0 14px;letter-spacing:-.02em;font-weight:650}
+h2{font-size:clamp(25px,3vw,32px);line-height:1.15;margin:0 0 18px;letter-spacing:-.01em;font-weight:650}
+p{margin:0 0 14px;max-width:62ch}a{color:var(--link)}
+section{padding-block:clamp(36px,5vw,68px)}
+.btn{display:inline-flex;align-items:center;min-height:50px;padding:10px 22px;border-radius:8px;background:var(--acc);color:#fff;font-weight:650;text-decoration:none}
+.btn:hover{background:#a53d04}:focus-visible{outline:3px solid var(--link);outline-offset:3px}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+</style>
+<script type="importmap">{"imports":{"three":"./vendor/three.module.min.js"}}</script>
+</head>
+<body>
+<style>
+header{background:var(--stage)}
+.hero{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);align-items:center;gap:24px}
+.hero>div:first-child{padding-block:48px}
+#view{position:relative;height:min(82vh,760px)}
+#view canvas{display:block;width:100%;height:100%;touch-action:pan-y;cursor:grab}
+#view img{position:absolute;inset:0;width:100%;height:100%;object-fit:contain}
+#ctl{position:absolute;left:0;right:0;bottom:14px;display:flex;gap:14px;align-items:center;justify-content:center;font-size:15px}
+#ctl input{width:min(46%,260px);height:44px;accent-color:var(--acc)}
+.note{font-size:15px;color:var(--soft);margin-top:16px}
+@media(max-width:760px){.hero{grid-template-columns:minmax(0,1fr);gap:0}.hero>div:first-child{padding-block:32px 8px}#view{height:min(74vh,540px)}}
+</style>
+<header><div class="in hero">
+<div>
+<h1>NEMA11 controller enclosure</h1>
+<p>A two-part case that bolts an RP2040 stepper controller onto the back of a 28 mm motor. It has two USB-C ports and adds 13.2 mm to the motor.</p>
+<p><a class="btn" href="files/NEMA11-v2.3-print-set.zip" download>Download print set (ZIP)</a></p>
+<p class="note">Version 2.3. This is a prototype: checked in CAD, not printed yet.</p>
+</div>
+<div id="view"><img id="still" src="assembled.png" alt="The enclosure assembled on the motor"><div id="ctl" hidden><label for="ex">Together</label><input id="ex" type="range" min="0" max="100" value="55" aria-label="Pull the parts apart"><span>Apart</span></div></div>
+</div></header>
+
+<style>
+#files table{width:100%;border-collapse:collapse}
+#files td{padding:12px 12px 12px 0;border-top:1px solid var(--line);vertical-align:middle}
+#files td:last-child{text-align:right;padding-right:0;white-space:nowrap}
+#files td span{display:block;color:var(--soft);font-size:15px}
+#files td a{display:inline-flex;align-items:center;min-height:44px;font-weight:650}
+.two{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:20px 56px}
+h3{font-size:19px;margin:0 0 10px}
+@media(max-width:760px){.two{grid-template-columns:minmax(0,1fr)}}
+</style>
+<section id="files"><div class="in">
+<h2>Files</h2>
+<p>The print set holds the base, the lid, and simple versions of the board and motor for a quick fit test. Every file is also here on its own.</p>
+<div class="two"><div><h3>To print</h3><table id="t1"></table></div><div><h3>Full model and hardware</h3><table id="t2"></table></div></div>
+</div></section>
+
+<style>
+#parts{background:var(--stage)}
+#parts .g{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,6fr);gap:24px 56px;align-items:start}
+#parts img{width:100%;height:auto;border-radius:8px;display:block}
+ol{margin:0 0 28px;padding-left:1.4em}li{margin-bottom:12px;max-width:60ch}li::marker{font-weight:650}
+ul{margin:0;padding-left:1.2em}
+@media(max-width:760px){#parts .g{grid-template-columns:minmax(0,1fr)}}
+</style>
+<section id="parts"><div class="in g">
+<a href="exploded.png"><img src="exploded.png" width="1500" height="2700" loading="lazy" alt="All parts pulled apart and labelled: long bolts, top enclosure, PCB, sleeves, short bolts, bottom enclosure and motor"></a>
+<div>
+<h2>How it goes together</h2>
+<ol>
+<li>Load the first firmware. The BOOT pads are covered once the board is fitted.</li>
+<li>Take out the two motor bolts on the USB side only.</li>
+<li>Put the base on, over the other two bolt heads. Fit the short sleeves and short bolts, and tighten.</li>
+<li>Take out the two remaining original bolts through the base.</li>
+<li>Drop in the board. Lower the lid and slide it towards the USB ports until it locks.</li>
+<li>Push in the long sleeves, then fit the washers and long bolts. Plug in the motor cable.</li>
+</ol>
+<h2>Before you buy bolts</h2>
+<ul>
+<li>Measure one of the motor's original rear bolts. M2.5 and the drawn lengths are assumptions.</li>
+<li>Short bolts: original length + 1.9 mm, head 4 mm or smaller.</li>
+<li>Long bolts: original length + 14 mm, head 4.5 mm, with a 5 × 0.5 mm washer.</li>
+<li>Sleeves: metal, 2.64 mm bore. Two are 4.0 × 13.4 mm and two are 3.5 × 1.8 mm.</li>
+<li>Walls next to the short bolts are only 0.35 to 0.5 mm, so use SLS or MJF nylon, or resin.</li>
+<li>Drawn for the StepperOnline 11HS12-0674S motor.</li>
+</ul>
+</div></div></section>
+<footer><div class="in" style="padding-block:28px"><p style="margin:0"><a href="https://github.com/AnasSarkiz/NEMA11_RP2040">Source on GitHub</a> · <a href="https://github.com/AnasSarkiz/NEMA11_RP2040/pull/3">Enclosure design (PR #3)</a> · <a href="https://github.com/AnasSarkiz/NEMA11_RP2040/pull/2">Board design (PR #2)</a></p></div></footer>
+
+<script>
+{
+const V='NEMA11-v2.3-',row=([f,t,n,s])=>`<tr><td>${t}<span>${n}</span></td><td><a href="files/${V+f}" download aria-label="Download ${t}">${f.split('.').pop().toUpperCase()}, ${s}</a></td></tr>`;
+t1.innerHTML=[["base.stl", "Bottom enclosure", "Open frame, 4 bolt holes", "176 KB"], ["lid.stl", "Top enclosure", "Print with the roof down", "194 KB"], ["pcb-simple.stl", "Simple board", "One piece, for a fit test", "38 KB"], ["motor-simple-short.stl", "Simple motor, short", "Last 12 mm only, quickest to print", "92 KB"], ["motor-simple.stl", "Simple motor, full", "31.5 mm, 4 holes right through", "92 KB"]].map(row).join('');
+t2.innerHTML=[["all-files.zip", "Everything", "All STL files and the STEP file", "2.9 MB"], ["assembly.step", "Full assembly", "Editable CAD", "2.6 MB"], ["full-assembled.stl", "Assembled model", "For viewing", "2.2 MB"], ["full-exploded.stl", "Exploded model", "For viewing", "2.2 MB"], ["motor-4-empty-holes.stl", "Detailed motor", "4 empty bolt holes", "1.5 MB"], ["pcb-with-parts.stl", "Board with parts", "Both sides", "141 KB"], ["bolt-long-x2.stl", "Long bolt", "2 needed", "26 KB"], ["bolt-short-x2.stl", "Short bolt", "2 needed", "26 KB"], ["sleeve-long-x2.stl", "Long sleeve", "2 needed", "25 KB"], ["sleeve-short-x2.stl", "Short sleeve", "2 needed", "25 KB"]].map(row).join('');
+}
+</script>
+<script type="module">
+import * as T from 'three';
+import {OrbitControls} from './vendor/controls/OrbitControls.js';
+import {GLTFLoader} from './vendor/loaders/GLTFLoader.js';
+const box=document.getElementById('view'),ex=document.getElementById('ex');
+const OFF={motor:0,short_sleeves:13,base:20,long_sleeves:36,short_bolts:53,pcb:62,lid:86,long_bolts:128};
+try{
+ const r=new T.WebGLRenderer({antialias:true,alpha:true});r.setPixelRatio(Math.min(devicePixelRatio,2));
+ const s=new T.Scene(),c=new T.PerspectiveCamera(24,1,1,2000);c.up.set(0,0,1);
+ s.add(new T.HemisphereLight(0xffffff,0x9a9a94,2.1));
+ for(const[x,y,z,i]of[[-40,70,90,2.4],[60,-30,50,1.1]]){const l=new T.DirectionalLight(0xffffff,i);l.position.set(x,y,z);s.add(l)}
+ const o=new OrbitControls(c,r.domElement);o.enablePan=false;o.enableZoom=false;r.domElement.style.touchAction='pan-y';
+ const g=(await new GLTFLoader().loadAsync('model.glb')).scene;s.add(g);
+ const P=Object.entries(OFF).map(([n,d])=>[g.getObjectByName(n),d]),dir=new T.Vector3(-13,22,15).normalize();
+ g.traverse(m=>{if(!m.isMesh)return;m.geometry.computeVertexNormals();m.material=new T.MeshStandardMaterial({vertexColors:true,roughness:.62,metalness:.08})});
+ const draw=()=>r.render(s,c);
+ function fit(){
+  const k=ex.value/100,w=box.clientWidth,h=box.clientHeight;r.setSize(w,h,false);c.aspect=w/h;c.updateProjectionMatrix();
+  for(const[m,d]of P)m.position.z=d*k;
+  const lo=-52,hi=14+128*k,H=(hi-lo)/2+9,tan=Math.tan(Math.PI*12/180);
+  if(c.position.lengthSq()>1)dir.copy(c.position).sub(o.target).normalize();
+  o.target.set(0,0,(lo+hi)/2-3);c.position.copy(o.target).addScaledVector(dir,Math.max(H/tan,26/(tan*c.aspect))+14);o.update();draw();
+ }
+ o.addEventListener('change',draw);ex.addEventListener('input',fit);new ResizeObserver(fit).observe(box);
+ document.getElementById('still').replaceWith(r.domElement);document.getElementById('ctl').hidden=false;fit();document.body.dataset.ready=1;
+}catch(e){console.warn('3D view unavailable',e)}
+</script>
+</body>
+</html>
