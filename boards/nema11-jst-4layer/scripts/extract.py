@@ -1,7 +1,7 @@
 import json,sys,math
 sys.path.insert(0,'scripts')
 from geom import load,maps
-SRC='baseline/nema14-jst-0.1.22.circuit.json'
+SRC='baseline/nema14-jst-0.1.28.circuit.json'
 d=load(SRC); src,pc,cid,sp,pp,net=maps(d)
 kn={e['subcircuit_connectivity_map_key']:e['name'] for e in d if e['type']=='source_net'}
 C={e['pcb_component_id']:e for e in d if e['type']=='pcb_component'}

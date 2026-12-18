@@ -6,7 +6,7 @@ from shapely.ops import unary_union
 from shapely import affinity
 sys.path.insert(0,'scripts')
 from geom import load,maps
-SRC='baseline/nema14-jst-0.1.22.circuit.json'
+SRC='baseline/nema14-jst-0.1.28.circuit.json'
 LN=['top','inner1','inner2','bottom']; HB=12.3; S=11.5; KR=2.8; NR=2.5  # keepout and notch radius around each screw axis
 a0=math.degrees(math.asin(.8/NR)); arc=lambda sx,a,b,n=24:[(sx*(S-NR*math.cos(math.radians(a+(b-a)*i/n))),-S+NR*math.sin(math.radians(a+(b-a)*i/n))) for i in range(n+1)]
 OUTL=arc(-1,90+a0,-a0)+arc(1,-a0,90+a0)+[(HB,HB),(-HB,HB)]
@@ -29,6 +29,8 @@ def T(c):
     u=math.radians(t); p=f(ox,oy);q=f(ox+math.cos(u),oy+math.sin(u)); return round(math.degrees(math.atan2(q[1]-p[1],q[0]-p[0])),4)%360
   return f,ang,flip
 L2=lambda b:'bottom' if b else 'top'
+for e in d:
+  if e['type']=='source_component' and e['name']=='R_PD_CFG': e['display_resistance']='6.8kΩ'  # NEMA14 file still shows 56kΩ
 DROP={'pcb_trace','pcb_via','pcb_copper_pour','pcb_keepout','pcb_component_outside_board_error'}
 # attach orphan paste to nearest pad (USB shell legs)
 pads=[e for e in d if e['type'] in('pcb_smtpad','pcb_plated_hole')]
@@ -164,7 +166,7 @@ for i,(x,y) in enumerate(((-S,-S),(S,-S))):
 sys.path.insert(0,'scripts')
 import silkclip
 out=[e for e in out if not(e['type']=='pcb_silkscreen_text' and e['text']=='U_ENCODER') and not(e['type'].startswith('pcb_silkscreen') and (not e.get('pcb_component_id') or pc.get(e['pcb_component_id'],'').startswith('TP_')))]
-for i,(tx,x,y) in enumerate((('POWER',6.425,9.4),('DATA',-6.425,9.4))):
+for i,(tx,x,y) in enumerate((('POWER',6.425,9.4),('DATA',-6.425,10.6))):
   out.append(dict(type='pcb_silkscreen_text',pcb_silkscreen_text_id=f'port_label_{i}',anchor_alignment='center',anchor_position=dict(x=x,y=y),font='tscircuit2024',font_size=.9,layer='bottom',text=tx,ccw_rotation=0,pcb_component_id=None,subcircuit_id=SUB,is_knockout=True,knockout_padding=dict(left=.2,right=.2,top=.2,bottom=.2)))
 bx=silkclip.pad_boxes(out)
 for e in out: # move pin-1 dots off pads instead of dropping them
@@ -186,7 +188,7 @@ sb=[g for l,g in silkseg if l=='bottom']; stree=STRtree(sb)
 def tw(t,s): return len(t)*s*.62/2+.08
 for e in out:
   if e['type']=='pcb_silkscreen_text': p=e['anchor_position'];placed.append((e['layer'],p['x'],p['y'],tw(e['text'],e['font_size'])+.25,e['font_size']/2+.25))
-for n_,tx in (('TP_BOOT','BOOT'),('TP_RUN','RUN'),('TP_SWDIO','DIO'),('TP_SWCLK','CLK'),('TP_3V3','3V3'),('TP_GND','GND')):
+for n_,tx in (('TP_BOOT','BOOT'),('TP_RUN','RUN'),('TP_SWDIO','DIO'),('TP_SWCLK','CLK'),('TP_3V3','3V3'),('TP_GND','GND'),('TP_BOOT_GND','GND')):
   X,Y,_,_=pl[n_]; best=None
   for s in(.8,.7,.6):
     for a90 in(0,90):

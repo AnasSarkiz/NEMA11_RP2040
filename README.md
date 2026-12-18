@@ -1,7 +1,7 @@
 # NEMA11 RP2040 controller
 
 **New: [`boards/nema11-jst-4layer`](boards/nema11-jst-4layer/)**, a routed 24.6 × 24.6 mm four-layer board based on
-NEMA14 JST v0.1.22. It is not hardware-tested yet.
+NEMA14 JST v0.1.28. It is not hardware-tested yet.
 
 The rest of this README covers the earlier two-layer design, which is still the root package entry:
 [`boards/nema11-rp2040-two-layer--20261022-a1`](boards/nema11-rp2040-two-layer--20261022-a1/).

@@ -21,7 +21,8 @@ void rip(Route&r){if(r.done){for(int k=0;k<2;k++)for(int l=0;l<NL;l++){for(int c
 F pf=.5;bool quietf=false;F PFCAP=40;vector<F>g;vector<int>from;vector<uint8_t>nw,cl;vector<int>ep_;int epoch=0;
 D I1=7,VC=.9,VP=12;
 int conf(Route&r){int n=0;for(auto&s:r.s){int dx=s.b%N-s.a%N,dy=s.b/N-s.a/N,m=max(abs(dx),abs(dy));int st=((dy>0)-(dy<0))*N+(dx>0)-(dx<0);for(int i=0;i<=m;i++){int c=s.a+i*st;if(occT[s.w][s.l][c]>1){n++;hist[s.l][c]+=.35;}}}for(int v:r.v)if(occV[v]>1){n+=3;hV[v]+=.7;for(int l=0;l<NL;l++)hist[l][v]+=.1;}return n;}
-void routeNet(int ni,mt19937&rg){Net&t=T[ni];Route&r=RT[ni];rip(r);int nid=ni+1;bool gnd=t.n=="GND";
+void routeNet(int ni,mt19937&rg){Net&t=T[ni];Route&r=RT[ni];rip(r);int nid=ni+1;bool gnd=t.n=="GND";F PF=pf*((t.n=="XIN"||t.n=="XTAL_OUT"||t.n=="XOUT"||t.n=="MCU_DM"||t.n=="MCU_DP")&&pf<100?.12f:1.f); // crystal and USB keep their short paths
+
  static vector<uint8_t>tree(NL*NC),hole(NC);fill(tree.begin(),tree.end(),0);fill(hole.begin(),hole.end(),0);
  auto hd=disc(.5);auto addHole=[&](int c){for(auto&q:hd){int x=c%N+q.first,y=c/N+q.second;if(x>=0&&y>=0&&x<N&&y<N)hole[y*N+x]=1;}};
  vector<int>src;vector<vector<int>>pc(t.p.size());vector<char>con(t.p.size(),0);
@@ -33,7 +34,7 @@ void routeNet(int ni,mt19937&rg){Net&t=T[ni];Route&r=RT[ni];rip(r);int nid=ni+1;
  else{int s=rg()%t.p.size();con[s]=1;for(int c:pc[s])addTree(c);}
  for(char c:con)left+=!c;
  int wc=t.wide;D nf=wc==2?3.0:wc==1?1.6:1;
- auto tcost=[&](int l,int c,uint8_t&w)->F{F best=1e9;if(wc){int s=stT[1][l][c];if(s==0||s==nid){best=1+pf*occT[1][l][c]*(1);w=1;}}int s=stT[0][l][c];if(s==0||s==nid){F q=nf*(1+pf*occT[0][l][c]);if(q<best){best=q;w=0;}}if(best>=1e8)return -1;return best*(1+hist[l][c])*(l==1?I1:1);};
+ auto tcost=[&](int l,int c,uint8_t&w)->F{F best=1e9;if(wc){int s=stT[1][l][c];if(s==0||s==nid){best=1+PF*occT[1][l][c]*(1);w=1;}}int s=stT[0][l][c];if(s==0||s==nid){F q=nf*(1+PF*occT[0][l][c]);if(q<best){best=q;w=0;}}if(best>=1e8)return -1;return best*(1+hist[l][c])*(l==1?I1:1);};
  typedef pair<F,int>Q;
  while(left){ // one connection
   vector<array<F,4>>gb;for(size_t i=0;i<t.p.size();i++)if(!con[i]){Pad&p=P[t.p[i]];gb.push_back({(F)(p.x-p.w/2),(F)(p.y-p.h/2),(F)(p.x+p.w/2),(F)(p.y+p.h/2)});}
@@ -48,7 +49,7 @@ void routeNet(int ni,mt19937&rg){Net&t=T[ni];Route&r=RT[ni];rip(r);int nid=ni+1;
    if(gnd&&l==1){end=c;break;}
    int X=k%N,Y=k/N;
    for(int d=0;d<8;d++){static const int dx[]={1,1,0,-1,-1,-1,0,1},dy[]={0,1,1,1,0,-1,-1,-1};int x=X+dx[d],y=Y+dy[d];if(x<0||y<0||x>=N||y>=N)continue;int m=y*N+x,u=l*NC+m;uint8_t w=0;F tc=tcost(l,m,w);if(tc<0)continue;F ng=g[c]+tc*((d&1)?.0707f:.05f);if(ep_[u]!=epoch||ng<g[u]-1e-6){ep_[u]=epoch;g[u]=ng;from[u]=c;nw[u]=w;q.push({ng+h(m),u});}}
-   int s=stV[k];if((s==0||s==nid)&&!hole[k]){D vb=VC*(viaPad[k]==1?VP:viaPad[k]==2?.5:1);F vc=vb*(1+pf*occV[k])*(1+hV[k]);for(int z=0;z<NL;z++)if(z!=l){if(gnd&&z!=1)continue;int u=z*NC+k;F ng=g[c]+vc;if(ep_[u]!=epoch||ng<g[u]-1e-6){ep_[u]=epoch;g[u]=ng;from[u]=c;nw[u]=0;q.push({ng+h(k),u});}}}
+   int s=stV[k];if((s==0||s==nid)&&!hole[k]){D vb=VC*(viaPad[k]==1?VP:viaPad[k]==2?.5:1);F vc=vb*(1+PF*occV[k])*(1+hV[k]);for(int z=0;z<NL;z++)if(z!=l){if(gnd&&z!=1)continue;int u=z*NC+k;F ng=g[c]+vc;if(ep_[u]!=epoch||ng<g[u]-1e-6){ep_[u]=epoch;g[u]=ng;from[u]=c;nw[u]=0;q.push({ng+h(k),u});}}}
   }
   if(end<0){if(!quietf)printf("unreachable %s %s\n",t.n.c_str(),gnd?P[t.p[pickg]].n.c_str():"");r.fail++;if(gnd){con[pickg]=1;left--;continue;}break;}
   int c=end;while(from[c]>=0){int p=from[c];if(p/NC!=c/NC){r.v.push_back(c%NC);addHole(c%NC);for(int l=0;l<NL;l++)addTree(l*NC+c%NC);}else{ // width: min of both ends
@@ -71,6 +72,13 @@ int main(int ac,char**av){ifstream f(av[1]);int n;f>>n;T.resize(n);for(auto&t:T)
  vector<int>o(T.size());iota(o.begin(),o.end(),0);auto span=[&](int i){D a=1e9,b=1e9,c=-1e9,d=-1e9;for(int k:T[i].p){a=min(a,P[k].x);b=min(b,P[k].y);c=max(c,P[k].x);d=max(d,P[k].y);}return c-a+d-b+(T[i].n=="GND"?-100:0);};sort(o.begin(),o.end(),[&](int a,int b){return span(a)<span(b);});
  int bestc=1e9;auto dump=[&]{ofstream u(av[2]);for(size_t i=0;i<T.size();i++){for(auto&s:RT[i].s)u<<"S "<<T[i].n<<" "<<s.l<<" "<<s.w<<" "<<cx(s.a)<<" "<<cy(s.a)<<" "<<cx(s.b)<<" "<<cy(s.b)<<"\n";for(int v:RT[i].v)u<<"V "<<T[i].n<<" "<<cx(v)<<" "<<cy(v)<<"\n";}};
  auto t0=chrono::steady_clock::now();vector<char>bad(T.size(),1);
+ if(ac>7){ // warm start from an earlier route file: only nets that no longer fit are rerouted
+  ifstream w(av[7]);string k,nm;map<string,int>ix;for(size_t i=0;i<T.size();i++)ix[T[i].n]=i;
+  while(w>>k>>nm){int i=ix.at(nm);if(k=="S"){int l,q;D a,b,c,d;w>>l>>q>>a>>b>>c>>d;RT[i].s.push_back({id(a,b),id(c,d),l,q});}else{D a,b;w>>a>>b;RT[i].v.push_back(id(a,b));}}
+  for(size_t i=0;i<T.size();i++)commit(RT[i]);string rp=ac>8?string(",")+av[8]+",":"";
+  for(size_t i=0;i<T.size();i++){int nid=i+1;bool b=rp.find(","+T[i].n+",")!=string::npos;
+   for(auto&s:RT[i].s)for(int c:{s.a,s.b}){int q=stT[s.w][s.l][c];if(q!=0&&q!=nid)b=true;}for(int v:RT[i].v){int q=stV[v];if(q!=0&&q!=nid)b=true;}
+   bad[i]=b;if(b)printf("reroute %s\n",T[i].n.c_str());}}
  for(int it=0;it<maxit;it++){int re=0;for(int i:o)if(bad[i]){routeNet(i,rg);re++;}
   int cf=0,nb=0,fl=0;string who;D len=0;int vias=0;for(size_t i=0;i<T.size();i++){int c=conf(RT[i]);cf+=c;fl+=RT[i].fail;bad[i]=c>0||RT[i].fail;nb+=bad[i];if(bad[i])who+=" "+T[i].n+(RT[i].fail?"!":"");for(auto&s:RT[i].s)len+=hypot(cx(s.a)-cx(s.b),cy(s.a)-cy(s.b));vias+=RT[i].v.size();}
   D el=chrono::duration<D>(chrono::steady_clock::now()-t0).count();

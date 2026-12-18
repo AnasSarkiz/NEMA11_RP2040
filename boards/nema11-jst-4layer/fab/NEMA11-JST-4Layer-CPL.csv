@@ -60,7 +60,7 @@ C_IADC_B,-2.950,4.000,bottom,90
 R_REF_H,-0.850,-6.950,bottom,90
 R_REF_L,1.050,-5.300,bottom,180
 C_REF,-2.100,-5.700,bottom,270
-R_ENABLE,-2.850,-11.700,top,180
+R_ENABLE,-7.100,-10.200,top,0
 R_SLEEP,0.300,-7.300,bottom,270
 J_MOTOR,-9.200,-5.200,top,270
 U_ESD,-7.350,4.650,bottom,180

@@ -1,6 +1,6 @@
 {
   "name": "nema11-jst",
-  "version": "0.1.0",
+  "version": "0.1.1",
   "private": true,
   "main": "index.circuit.json",
   "description": "NEMA11 JST RP2040 stepper controller, 24.6 x 24.6 mm, 4 layers. Prototype, not yet hardware-tested."

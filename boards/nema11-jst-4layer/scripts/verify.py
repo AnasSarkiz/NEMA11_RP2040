@@ -46,6 +46,15 @@ for a,i in enumerate(I):
   if i[4]=='pad' and not i[2].startswith('NC'): nets[i[2]].add(f(a));pn[i[2]]+=1
 split={n:len(s) for n,s in nets.items() if len(s)>1}
 print('nets',len(nets),'split',split); print('clearance violations',len(bad),'shorts',shorts,'min',round(mn,4)); [print(' ',b) for b in sorted(bad)[:25]]
+# paste: every opening must sit on copper of its own part and be centred on that pad or leg
+pst=[];np_=0
+for e in d:
+  if e['type']=='pcb_solder_paste':
+    np_+=1; own=[i[0] for i in I if i[4]=='pad' and e['layer'] in i[1] and i[3].split('.')[0]==pc.get(e.get('pcb_component_id'))]
+    g=shp(e).buffer(0); c=g.centroid
+    q=min(own,key=lambda o:o.centroid.distance(c),default=None); off=q.centroid.distance(c) if q else 9; over=g.difference(q.buffer(.005)).area if q else 9
+    if over>.02: pst.append((pc.get(e.get('pcb_component_id')),round(off,3),round(over,3)))
+print('paste openings',np_,'off their pads',pst)
 w=[a['width'] for e in d if e['type']=='pcb_trace' for a in e['route']];print('min trace',min(w))
 V=[(e['x'],e['y'],e['hole_diameter']) for e in d if e['type']=='pcb_via']
 H=[Point(x,y).buffer(h/2) for x,y,h in V]+[LineString([(e['x'],e['y']-(e['hole_height']-e['hole_width'])/2),(e['x'],e['y']+(e['hole_height']-e['hole_width'])/2)]).buffer(e['hole_width']/2) for e in d if e['type']=='pcb_plated_hole']+[Point(e['x'],e['y']).buffer(e['hole_diameter']/2) for e in d if e['type']=='pcb_hole']

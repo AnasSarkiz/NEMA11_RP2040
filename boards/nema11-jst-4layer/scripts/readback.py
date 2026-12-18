@@ -1,3 +1,4 @@
+import warnings; warnings.simplefilter('ignore')  # LR180 is valid; the reader skips it
 import sys,json,re,io
 import numpy as np,cv2,cairosvg
 from PIL import Image
@@ -41,6 +42,8 @@ for e in d:
 print('pads missing copper',miss,'| nets open:',{k for k,v in net.items() if len(v)>1 and not k.startswith('NC')},'| shorts:',[v for v in own.values() if len(v)>1],'| nets',sum(not k.startswith('NC') for k in net))
 for s,m in(('F_SilkScreen','F_Mask'),('B_SilkScreen','B_Mask')):
   a,b=rast(s+'.gbr'),rast(m+'.gbr'); print(s,'over mask openings mm2',round((a&b).sum()/PX**2,4),'off board',int(a[:,:int(.5*PX)-2].sum()+a[:,-int(.5*PX)+2:].sum()+a[:int(.5*PX)-2].sum()+a[-int(.5*PX)+2:].sum()))
+for s,m in(('F_Paste','F_Mask'),('B_Paste','B_Mask')):
+  a,b=rast(s+'.gbr'),cv2.dilate(rast(m+'.gbr'),np.ones((5,5),np.uint8)); print(s,'outside mask openings mm2',round((a&(1-b)).sum()/PX**2,4),'of',round(a.sum()/PX**2,1))
 def view(cu,mask,silk,flip):
   im=np.zeros((n,n,3),np.uint8)+255; b=slice(50,n-50); im[b,b]=(45,95,30); c=R[cu]>0; im[c]=(60,125,45); im[rast(mask+'.gbr')>0]=(90,200,235); im[rast(silk+'.gbr')>0]=(255,255,255); e=int(.5*PX)
   for x,y in hits: pass
