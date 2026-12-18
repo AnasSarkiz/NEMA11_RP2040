@@ -31,8 +31,9 @@ header{background:var(--stage)}
 .hero>div:first-child{padding-block:48px}
 #view{position:relative;height:min(82vh,760px)}
 #view canvas{display:block;width:100%;height:100%;touch-action:pan-y;cursor:grab}
-#view img{position:absolute;inset:0;width:100%;height:100%;object-fit:contain}
+#view img{position:absolute;inset:0;width:100%;height:100%;object-fit:contain;padding-bottom:44px}
 #ctl{position:absolute;left:0;right:0;bottom:14px;display:flex;gap:14px;align-items:center;justify-content:center;font-size:15px}
+#ctl[hidden]{display:none}#why{position:absolute;left:0;right:0;bottom:12px;text-align:center;font-size:15px;margin:auto;color:var(--soft)}
 #ctl input{width:min(46%,260px);height:44px;accent-color:var(--acc)}
 .note{font-size:15px;color:var(--soft);margin-top:16px}
 @media(max-width:760px){.hero{grid-template-columns:minmax(0,1fr);gap:0}.hero>div:first-child{padding-block:32px 8px}#view{height:min(74vh,540px)}}
@@ -44,7 +45,7 @@ header{background:var(--stage)}
 <p><a class="btn" href="files/NEMA11-v2.3-print-set.zip" download>Download print set (ZIP)</a></p>
 <p class="note">Version 2.3. This is a prototype: checked in CAD, not printed yet.</p>
 </div>
-<div id="view"><img id="still" src="assembled.png" alt="The enclosure assembled on the motor"><div id="ctl" hidden><label for="ex">Together</label><input id="ex" type="range" min="0" max="100" value="55" aria-label="Pull the parts apart"><span>Apart</span></div></div>
+<div id="view"><img id="still" src="assembled.png" alt="The enclosure assembled on the motor"><div id="ctl" hidden><label for="ex">Together</label><input id="ex" type="range" min="0" max="100" value="55" aria-label="Pull the parts apart"><span>Apart</span></div><p id="why"></p></div>
 </div></header>
 
 <style>
@@ -127,7 +128,7 @@ try{
  }
  o.addEventListener('change',draw);ex.addEventListener('input',fit);new ResizeObserver(fit).observe(box);
  document.getElementById('still').replaceWith(r.domElement);document.getElementById('ctl').hidden=false;fit();document.body.dataset.ready=1;
-}catch(e){console.warn('3D view unavailable',e)}
+}catch(e){console.warn(e);document.getElementById('why').textContent=document.createElement('canvas').getContext('webgl2')?'The 3D model did not load. Reload the page to try again.':'This browser has 3D graphics turned off, so this is a still picture.'}
 </script>
 </body>
 </html>
