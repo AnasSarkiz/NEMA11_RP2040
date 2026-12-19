@@ -1,0 +1,7 @@
+vendor/
+nema11.elf
+nema11.map
+nema11.lst
+nema11.hex
+nema11_ext.bin
+generated_*
