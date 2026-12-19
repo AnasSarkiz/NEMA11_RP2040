@@ -1,5 +1,7 @@
 # NEMA11 RP2040 controller
 
+**Two versions of the JST board, same size and same enclosure:** version A is [`boards/nema11-jst-4layer`](boards/nema11-jst-4layer/) (RP2040 + A4988), version B is [`boards/nema11-ch32-4layer`](boards/nema11-ch32-4layer/) (CH32X035 + SS8812T).
+
 **New: [`boards/nema11-jst-4layer`](boards/nema11-jst-4layer/)**, a routed 24.6 × 24.6 mm four-layer board based on
 NEMA14 JST v0.1.28. It is not hardware-tested yet.
 

@@ -1,0 +1,25 @@
+base solids 1 valid True [-2.5, 6.1]
+  board hits {} usb squeeze [0, 0] motor 0 bolts 0 plugs [0, 0]
+lid solids 1 valid True [3.2, 13.2]
+  board hits {} usb squeeze [2.088, 2.088] motor 0 bolts 0 plugs [0, 0]
+base/lid 0 front bolts/board 0 bolts/motor 0
+  lowering lid, height 6 {}
+  lowering lid, height 3 {}
+  lowering lid, height 1.5 {}
+  lowering lid, height 0.5 {}
+  lowering lid, height 0.02 {}
+  sliding -0.6 {}
+  sliding -0.4 {}
+  sliding -0.2 {}
+  lid lifted 0.35 mm when locked: hits the base catch 0.208 mm3
+rear original heads pass the base [0, 0]
+gaps: feet/motor sides [0.1, 0.1, 0.1, 0.1] sleeve/base 0.12 front head/base wall 0.1 usb/lid opening sides ~0.2
+base wall thickness: thinnest 1% of surface 0.34 area under 0.5 mm 5.0% [[-11.1, -8.7, 0.1], [12.5, 13.4, 4.6], [10.5, 13.3, 5.1], [-10.4, 13.4, 5.4]]
+lid wall thickness: thinnest 1% of surface 0.52 area under 0.5 mm 0.8% [[-8.7, -14.0, 13.0], [14.1, -11.5, 10.3], [11.5, -13.6, 9.0], [-13.6, -11.5, 8.9]]
+encoder/base overlap 0 magnet/base 0 magnet/motor 0 magnet/encoder 0
+  magnet 2.5 mm thick: gap to chip 3.2
+  magnet 3 mm thick: gap to chip 2.7
+  magnet 4 mm thick: gap to chip 1.7
+open area inside the outline 557 mm2 = 70% encoder edge to nearest base plastic 6.224
+middle 16 x 16 mm, motor to board: plastic 0 mm3
+lowest part under the board (2.5, 'BZ1') clear of motor by 2.5
