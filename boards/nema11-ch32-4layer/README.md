@@ -88,7 +88,7 @@ First flash: PWR and motor unplugged, short **BOOT** to **DP** while plugging in
 | Chip pins, connectors, diodes, LEDs and capacitor polarity (`scripts/polarity.py`) | 108 pads, 0 errors |
 | Solder paste | all 235 openings on their own pads |
 | Silkscreen on solder-mask openings | 0 mm2 |
-| Enclosure v2.3 ([PR #3](https://github.com/AnasSarkiz/NEMA11_RP2040/pull/3)) | fits unchanged: no collisions, both LEDs under their holes |
+| Enclosure v2.4 ([PR #3](https://github.com/AnasSarkiz/NEMA11_RP2040/pull/3)) | no collisions, both LEDs under their holes |
 | Firmware | builds (15 KB of 62 KB), host tests pass |
 
 The polarity check exists because it caught a real fault: tscircuit numbers diode pins by pad order, and four diodes came out reversed in the first layout. They are fixed here.
