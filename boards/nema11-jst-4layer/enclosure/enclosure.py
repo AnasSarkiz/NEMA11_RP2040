@@ -10,17 +10,17 @@ MOT='../../../imports/motor/11HS12-0674S.step'
 motor=cq.importers.importStep(MOT).translate((0,0,-31.5)).rotate((0,0,0),(0,0,1),-90)
 motor_raw=cq.Workplane(obj=max(motor.solids().vals(),key=lambda s:s.Volume())); motor_body=None
 # ---- base
-OR=1.5; RIB=.20; SL=.8; HZ=-.6   # enclosure corner radius, crush-rib squeeze, lid slide travel, front bolt seat
+OPEN=O-2.2; OR=1.5; RIB=.20; SL=.8; HZ=-.6   # enclosure corner radius, crush-rib squeeze, lid slide travel, front bolt seat
 outer=lambda z0,z1:sq(O,z0,z1,OR); moto=lambda z0,z1:sq(O,z0,z1,R)
 side=lambda sx,a,b:(a,b) if sx>0 else (-b,-a)
-base=outer(0,ZT).cut(inner(FL,ZT+1))
+base=outer(0,ZT).cut(inner(FL,ZT+1)).cut(sq(OPEN,-1,FL+1,1.8))   # open frame: 2.2 mm rim and no floor, as on the NEMA14 v0.1.29 two-piece base
 for sx in(-1,1):
   base=base.union(cyl(sx*S,-S,2.8,SEAT,0.2).intersect(moto(SEAT,1)))                # rear feet
   base=base.union(cyl(sx*S,S,2.8,SEAT,0.2).intersect(moto(SEAT,1)))                 # front feet, bolted down under the board
-  base=base.union(cyl(sx*S,-S,2.75,FL,ZB).intersect(outer(0,20)))
+  base=base.union(cyl(sx*S,-S,2.75,0,ZB).intersect(outer(0,20)))
   base=base.union(cyl(sx*S,S,2.9,HZ-.2,FL+.1).intersect(outer(0,20)))
 # board supports right under the USB connectors, and along the rear edge
-base=base.union(bx(6.1,9.2,8.3,WI+.1,FL,ZB)).union(bx(-9.2,-3.0,9.2,WI+.1,FL,ZB)).union(bx(-1.2,4.1,11.6,WI+.1,FL,ZB)).union(bx(-7.5,7.5,-WI-.1,-11.5,FL,ZB))
+base=base.union(bx(6.1,9.2,8.3,WI+.1,0,ZB)).union(bx(-9.2,-3.0,9.2,WI+.1,0,ZB)).union(bx(-1.2,4.1,11.6,WI+.1,0,ZB)).union(bx(-7.5,7.5,-WI-.1,-11.5,0,ZB))
 # nubs that take the sideways and in/out play of the board
 for sx in(-1,1): base=base.union(bx(*side(sx,12.35,WI+.1),1.2,2.8,FL,ZT))
 base=base.union(bx(-1.2,1.2,12.35,WI+.1,FL,ZT)).union(bx(-5,5,-WI-.1,-12.35,FL,ZT))
@@ -31,6 +31,11 @@ base=base.cut(bx(-15,15,13.4,15,4.4,ZT+1))
 # built as relief boxes that stop short of the corner feet
 for q in((-8.6,8.6,-15,15),(-15,15,-8.8,8.6)): base=base.cut(bx(*q,-.5,.15),clean=False)
 for k in range(4): base=base.cut(bx(-15,-WI+.1,-8.4+k*1.7,-7.5+k*1.7,2.0,4.1))
+# M2 x 12 lid screw between the USB ports: bites 4.3 mm into this boss
+XS,YS,HS=0,11.65,TOP-1.0; TIP=HS-12
+base=base.union(bx(-2.6,2.6,10.15,WI+.1,0,ZB)).cut(cyl(XS,YS,.8,-1,ZT+1))
+for x in(-6.425,6.425): base=base.cut(bx(x-4.8,x+4.8,12.35,15,ZT-.2,ZT+1))   # 0.25 mm free under the USB shells
+base=base.cut(bx(-11.8,-5.9,-9.0,-3.0,2.2,ZB+.05).intersect(cyl(-S,-S,2.9,0,ZB)),clean=False)   # room for the buzzer
 # ---- lid
 lid=outer(ZT,TOP).edges('>Z').fillet(.7).cut(inner(ZT-1,IN))
 for sx in(-1,1):
@@ -46,7 +51,9 @@ for x in(-6.425,6.425):
 lid=lid.union(bx(-8.4,.4,-WI-.05,-11.6,ZT,IN+.1))                                     # rear clamp on the board edge
 lid=lid.cut(bx(-15,15,13.4,15,ZT-1,11.1))
 lid=lid.cut(bx(-15,-WI+.1,-9.1,-1.3,ZT-1,ZT+3.7))
-lid=lid.cut(cyl(-.15,8.75,1.0,IN-1,20)).cut(cyl(-10.55,1.35,.75,IN-1,20))
+post=cyl(XS,YS,1.75,ZT+.05,IN+.1).union(bx(-1.75,1.75,YS,WI+.05,ZT+.05,IN+.1)).cut(bx(-3,3,5,11.0,ZT-1,ZT+1.0))
+lid=lid.union(post).cut(cyl(XS,YS,1.15,ZT-2,20)).cut(cyl(XS,YS,2.1,HS,20)).cut(bx(-2.1,2.1,YS,16,HS,20))   # head pocket, open to the front
+lid=lid.cut(cyl(-.15,8.4,.75,IN-1,20)).cut(cyl(-10.55,1.35,.75,IN-1,20))
 for k in range(6): lid=lid.cut(bx(-6.6+k*1.6,-5.8+k*1.6,-10.4,-5.0,IN-1,20))
 for sx in(-1,1): # rigid slide-lock tabs: drop in, slide 0.8 mm towards the ports, then the rear bolts stop it sliding back
   lid=lid.union(bx(*side(sx,12.70,13.25),4.0,6.9,3.2,ZT+.1)).union(bx(*side(sx,12.70,13.25),6.8,7.9,3.25,4.37)).union(bx(*side(sx,12.6,13.35),3.8,7.1,ZT,ZT+.6))
@@ -67,6 +74,7 @@ for n,x in(('J_DATA',-6.425),('J_PD',6.425)):
   s=cq.Workplane('XZ',origin=(x,13.02,ZT+1.63)).rect(8.94,3.24).extrude(7.35).edges('|Y').fillet(1.4)
   usb[n]=s.faces('>Y').shell(-.3) if False else s.cut(cq.Workplane('XZ',origin=(x,13.1,ZT+1.63)).rect(8.34,2.6).extrude(6.3).edges('|Y').fillet(1.2)).union(bx(x-3.3,x+3.3,7,12.4,ZT+1.28,ZT+1.98))
 legs=[bx(x-.3,x+.3,y-.6,y+.6,ZT-.85,ZT+.5) for c in(-6.425,6.425) for x in(c-4.325,c+4.325) for y in(6.01,10.19)]
+lidscrew=cyl(XS,YS,1.0,TIP,HS).union(cyl(XS,YS,1.9,HS,HS+1.3)); shank=cyl(XS,YS,1.0,ZB,HS)
 DEEP=-24.0
 def bolt(x,y,seat,r,h): return cyl(x,y,1.25,DEEP,seat).union(cyl(x,y,r,seat,seat+h).cut(cq.Workplane('XY').workplane(offset=seat+h*.4).center(x,y).polygon(6,1.73).extrude(3)))
 WASH=.5
@@ -78,6 +86,7 @@ for sx in(-1,1):
 def plug(x):
   m=cq.Workplane('XZ',origin=(x,13.45+18,ZT+1.63)).rect(10.5,6.0).extrude(18).edges('|Y').fillet(2.4)
   return m.union(cq.Workplane('XZ',origin=(x,13.45,ZT+1.63)).rect(8.25,2.4).extrude(6.2).edges('|Y').fillet(1.15)), cq.Workplane('XZ',origin=(x,13.45+32,ZT+1.63)).circle(1.8).extrude(14)
+encoder=bx(-2.45,2.45,-3,3,ZB-1.7,ZB); magnet=lambda t:cyl(0,0,3.0,-2.9,-2.9+t)
 if __name__=='__main__':
   vol=lambda a,b:(lambda q:sum(x.Volume() for x in q.solids().vals()) if q.solids().size() else 0)(a.intersect(b))
   board=dict({'pcb':pcb},**{k:p[0] for k,p in parts.items()},**{f'leg{i}':g for i,g in enumerate(legs)}); allb=screw+front+sleeve+fsleeve
@@ -99,3 +108,8 @@ if __name__=='__main__':
     v,t=e.val().tessellate(.03,.2); m=trimesh.Trimesh([[p.x,p.y,p.z] for p in v],t)
     p,f=trimesh.sample.sample_surface(m,6000,seed=1); N=m.face_normals[f]; h,ri,_=m.ray.intersects_location(p-N*1e-3,-N,multiple_hits=False); w=np.linalg.norm(h-p[ri],axis=1)
     print(n,'wall thickness: thinnest 1% of surface',round(float(np.percentile(w,1)),2),'area under 0.5 mm',f'{(w<.5).mean():.1%}',np.round(p[ri][np.argsort(w)[:4]],1).tolist())
+  print('encoder/base overlap',round(vol(encoder,base),3),'magnet/base',round(vol(magnet(4),base),3),'magnet/motor',round(vol(magnet(4),mot4),3),'magnet/encoder',round(vol(magnet(4),encoder),3))
+  for t in(2.5,3,4): print('  magnet',t,'mm thick: gap to chip',round(ZB-1.7-(-2.9+t),2))
+  q=base.intersect(bx(-15,15,-15,15,.6,.7)); a=vol(q,q)/.1; print('open area inside the outline',round(28.2**2-a),'mm2 =',f'{1-a/28.2**2:.0%}','encoder edge to nearest base plastic',d(encoder,base))
+  print('middle 16 x 16 mm, motor to board: plastic',round(vol(base,bx(-8,8,-8,8,-3,ZB)),4),'mm3')
+  low=min((p[0].val().BoundingBox().zmin,k) for k,p in parts.items() if p[1]!='top'); print('lowest part under the board',low,'clear of motor by',round(low[0],2))

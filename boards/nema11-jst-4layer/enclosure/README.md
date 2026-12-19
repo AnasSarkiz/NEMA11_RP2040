@@ -1,16 +1,24 @@
-# NEMA11 JST enclosure, v2.1
+# NEMA11 JST enclosure, v2.4
 
-**Status: CAD only. Not printed or load-tested.** Print one set and check the fit first.
+**Status: checked in CAD and simulation. Not printed or load-tested.** Print one set and check the fit first.
 
 ![Enclosure](enclosure.png)
 
-A two-part cap on the back of a StepperOnline 11HS12-0674S. It keeps the motor's 28.2 mm square and adds 13.2 mm of length.
+[Exploded view](exploded.png) · [Download page](https://anassarkiz.github.io/NEMA11_RP2040/)
+
+A two-part cap on the back of a StepperOnline 11HS12-0674S. It keeps the motor's 28.2 mm square and adds 13.2 mm of length. It fits both NEMA11 boards (RP2040 + A4988, and CH32X035 + SS8812T) from the versions with the lid-screw notch on.
+
+## New since v2.1
+
+* **Lid screw:** one M2 × 12 mm self-tapping screw between the USB ports holds the lid to the base. It passes a notch in the board edge and bites 4.3 mm into the base. No nut, no insert.
+* **Open base:** a 2.2 mm rim with nothing under the middle of the board, as on the NEMA14 v0.1.29 two-piece base, so there is room for the encoder.
+* 0.25 mm of room under the USB shells (was 0.05 mm), and more room around the buzzer.
 
 ## What holds what
 
 * **USB ports, up and down:** base supports under the board, lid blocks on the USB shells (0.2 mm ribs that squeeze).
 * **Board, in and out:** base walls at its edges, about 0.05 mm play.
-* **Lid to base at the USB end:** two tabs drop in and slide 0.8 mm towards the ports. The long bolts stop them sliding back.
+* **Lid to base at the USB end:** the M2 screw, plus two tabs that drop in and slide 0.8 mm towards the ports. The tabs line the lid up before the screw goes in.
 * **Base to motor at the USB end:** two short bolts, hidden under the board.
 * **Lid, base and motor at the other end:** two long bolts through the board's notches.
 
@@ -19,6 +27,7 @@ A two-part cap on the back of a StepperOnline 11HS12-0674S. It keeps the motor's
 | Part | Qty | Notes |
 |---|---:|---|
 | Base, lid | 1 each | SLS/MJF nylon or resin. Walls are 0.4–0.5 mm next to the short bolts |
+| Lid screw | 1 | M2 × 12 mm, self-tapping for plastic, flat-bottomed head up to Ø3.8 mm. Pilot hole in the base is Ø1.6 mm |
 | Short bolt | 2 | original motor bolt length + 1.9 mm, head Ø4 mm or smaller |
 | Long bolt | 2 | original length + 14 mm, head Ø4.5 mm |
 | Small washer | 2 | under the long bolt heads, outer Ø5 mm, 0.5 mm thick |
@@ -44,12 +53,23 @@ The real motor's holes are not through holes with clearance. These are only for 
 3. Put the base on, over the other two bolt heads. Fit the short sleeves and short bolts and tighten them.
 4. Take out the two remaining original bolts through the base. The motor has always kept two bolts.
 5. Drop in the board. Lower the lid and slide it towards the ports.
-6. Push in the long sleeves, then fit the washers and long bolts. Plug in the motor cable.
+6. Push in the long sleeves, then fit the washers and long bolts.
+7. Drive in the lid screw. It cuts its own thread, so stop as soon as it feels snug. Plug in the motor cable.
 
-## Checked in CAD
+## Checks
 
-* No overlap between the case and the board, motor, bolts or USB plugs, apart from the intended squeeze on the USB shells.
-* The lid is free on the way down and while sliding, and blocked from lifting once locked.
-* 0.1 mm or more around the feet, sleeves and bolt heads.
+`enclosure.py` (shapes and assembly path), `fit_check.py` (gaps, using the suppliers' part models), `stress_check.py` (finite elements).
 
-Small board parts are plain blocks at nominal height. `python3 enclosure.py` reruns the checks; `python3 export.py` writes the files to `out/` (needs cadquery, trimesh, rtree). Run both from this folder.
+| Check | Result |
+|---|---|
+| Overlaps: case against board, parts, bolts, motor | none, apart from the 0.20 mm rib squeeze on the USB shells |
+| Lid path: lower, then slide 0.8 mm | free |
+| Lid screw to board / USB shell / status LED | 0.20 / 0.96 / 1.10 mm |
+| Widest plugs USB-C allows (12.35 × 6.5 mm) | fit, 0.50 mm between them |
+| 20 N up at the USB ports, PA12 nylon: lid lift | 0.02 mm (0.32 mm without the screw) |
+| Same load: force on the two tabs | 6 N (22 N without the screw) |
+| Lid screw pull-out, estimate | 380 N in SLS nylon, 170 N in FDM plastic |
+
+Refining the mesh changed the lift by 3% or less. The peak stress is at a sharp corner of the tabs and still rose with the finer mesh (49 to 60 MPa without the screw, 14 to 16 MPa with it), so read it as about four times lower, not as an exact value. The stress check is linear and leaves out print layers, creep and impact. The "before" case has the tabs only. The CH32X035 board has no supplier model for five parts, so those are plain boxes at nominal height.
+
+`python3 export.py` and `python3 simple.py` write the print files. `fit_check.py` needs `PART_MODELS` set to a folder of the supplier OBJ files, and both board folders present. Run everything from this folder (needs cadquery, trimesh, rtree, gmsh, scikit-fem, pypardiso).

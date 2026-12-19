@@ -1,0 +1,33 @@
+watertight {'base': True, 'lid': True}
+===== nema11-jst-4layer 98 bodies, no model for []
+jst- base smallest gaps mm:
+    -0.0 bare board [2.0, 10.3, 4.5] 0
+    0.25 J_DATA [-9.9, 13.2, 6.1] 0
+    0.25 J_PD [3.0, 13.2, 6.1] 0
+    0.32 BZ1 [-11.1, -8.6, 2.5] 0
+    0.32 Q_STATUS_G [-2.7, 9.0, 4.5] 0
+jst- lid smallest gaps mm:
+    -0.2 J_DATA [-9.0, 8.6, 9.3] 1262
+    -0.2 J_PD [3.8, 8.6, 9.3] 1262
+    -0.0 bare board [-3.9, -12.1, 6.1] 0
+    0.4 C_BULK [2.4, -10.2, 11.6] 0
+    0.55 J_MOTOR [-11.4, -8.2, 8.8] 0
+  lid screw to nearest: [(0.2, 'bare board'), (0.9, 'R_STATUS_G'), (0.96, 'J_DATA'), (0.96, 'J_PD'), (1.1, 'D_STATUS')]
+===== nema11-ch32-4layer 66 bodies, no model for ['U_LDO', 'U_MCU', 'U_DRV', 'R_ISEN_A', 'R_ISEN_B']
+ch32 base smallest gaps mm:
+    -0.0 bare board [2.0, 10.3, 4.5] 0
+    0.25 J_DATA [-9.9, 13.2, 6.1] 0
+    0.25 J_PD [3.0, 13.2, 6.1] 0
+    0.35 C_VMA [-3.1, -11.2, 4.5] 0
+    0.35 R_VCP [-4.0, -11.2, 4.2] 0
+ch32 lid smallest gaps mm:
+    -0.2 J_DATA [-9.0, 8.6, 9.3] 1262
+    -0.2 J_PD [3.8, 8.6, 9.3] 1262
+    -0.0 bare board [-3.9, -12.1, 6.1] 0
+    0.24 C_BULK [10.8, -8.6, 7.7] 0
+    0.55 J_MOTOR [-11.4, -8.2, 8.8] 0
+  lid screw to nearest: [(0.2, 'bare board'), (0.96, 'J_DATA'), (0.96, 'J_PD'), (1.1, 'D_STATUS'), (1.55, 'R_LED_G')]
+largest allowed plugs: hit lid [0, 0] base [0, 0] screw 0 each other 0 gap between plugs 0.5
+screw pull-out, SLS/MJF nylon PA12: about 379 N (strength 45 MPa, 60% thread contact, 4.3 mm deep)
+screw pull-out, tough resin: about 295 N (strength 35 MPa, 60% thread contact, 4.3 mm deep)
+screw pull-out, FDM PLA/PETG, across layers: about 168 N (strength 20 MPa, 60% thread contact, 4.3 mm deep)
