@@ -39,6 +39,13 @@ NEMA11 version of NEMA14 JST v0.1.28 ([NEMA14 PR #24](https://github.com/AnasSar
 * USB D− is about 5 mm longer than D+. That is fine at full speed (12 Mbit/s).
 * Power traces are 0.3–0.6 mm wherever there is room, with short 0.15–0.25 mm necks at fine-pitch pads.
 
+## Update 2026-12-19: notch for a lid screw
+
+The enclosure lid now has its own M2 screw between the two USB ports (enclosure v2.4). The board got a 2.4 mm wide, 1.85 mm deep notch in the USB edge, centred on x = 0, so the screw passes the board without touching it.
+
+* `LED_G` ran along that edge. It now crosses on inner 2. Two status LED vias moved 0.05 mm. No part and no other signal trace moved.
+* Copper stays at least 0.25 mm from the notch. `scripts/notch.py` made the change.
+
 ## Update 2026-12-18: NEMA14 v0.1.23 to v0.1.28 carried over
 
 ![Before and after](artifacts/update-0128-before-after.png)

@@ -9,7 +9,9 @@ from geom import load,maps
 SRC='baseline/nema14-jst-0.1.28.circuit.json'
 LN=['top','inner1','inner2','bottom']; HB=12.3; S=11.5; KR=2.8; NR=2.5  # keepout and notch radius around each screw axis
 a0=math.degrees(math.asin(.8/NR)); arc=lambda sx,a,b,n=24:[(sx*(S-NR*math.cos(math.radians(a+(b-a)*i/n))),-S+NR*math.sin(math.radians(a+(b-a)*i/n))) for i in range(n+1)]
-OUTL=arc(-1,90+a0,-a0)+arc(1,-a0,90+a0)+[(HB,HB),(-HB,HB)]
+LR=1.2; LY=11.65; LID=[(LR,HB)]+[(LR*math.cos(math.radians(-180*i/24)),LY+LR*math.sin(math.radians(-180*i/24))) for i in range(25)]+[(-LR,HB)]   # notch for the M2 lid screw between the USB ports
+NOTCH=Polygon(LID[:-1]+[(-LR,HB+1),(LR,HB+1)])
+OUTL=arc(-1,90+a0,-a0)+arc(1,-a0,90+a0)+[(HB,HB)]+LID+[(-HB,HB)]
 d=load(SRC); src,pc,cid,sp,pp,net=maps(d)
 pl={l.split()[0]:(float(l.split()[1]),float(l.split()[2]),int(l.split()[3]),int(l.split()[4])) for l in open(sys.argv[1])}
 key={e['name']:e['subcircuit_connectivity_map_key'] for e in d if e['type']=='source_net'}
@@ -202,6 +204,7 @@ for n_,tx in (('TP_BOOT','BOOT'),('TP_RUN','RUN'),('TP_SWDIO','DIO'),('TP_SWCLK'
           if any(math.hypot(max(abs(x-u)-hw,0),max(abs(y-v)-hh,0))<2.9 for u in(-S,S) for v in(-S,)): continue
           if any(q[0]=='bottom' and abs(q[1]-x)<q[3]+hw+.08 and abs(q[2]-y)<q[4]+hh+.08 for q in bx+placed): continue
           if any(math.hypot(x-pl[m][0],y-pl[m][1])<D for m in pl if m.startswith('TP_') and m!=n_): continue
+          if NOTCH.buffer(.2).intersects(box(x-hw,y-hh,x+hw,y+hh)): continue
           R_=box(x-hw-.12,y-hh-.12,x+hw+.12,y+hh+.12)
           if any(sb[k].intersects(R_) for k in stree.query(R_)): continue
           best=(D+(.8-s)*6,x,y,s,a90,hw,hh)
@@ -226,7 +229,7 @@ for layer in LN:
   clear=.2
   A=box(-HB+.3,-HB+.3,HB-.3,HB-.3)
   cut=[g.buffer(clear,8) for g in copper(layer,True)]+holes
-  cut+=[Point(x*S,-S).buffer(KR+.02,48) for x in(-1,1)]
+  cut+=[Point(x*S,-S).buffer(KR+.02,48) for x in(-1,1)]+[NOTCH.buffer(.3,24)]
   A=A.difference(unary_union(cut)).buffer(-.1,8).buffer(.1,8).simplify(.004)
   if layer in('top','bottom'): # direct contact to pads is fine for vias; pads get solid connection only through existing traces: keep thermal gap
     g=[q.buffer(.2,8) for e,pn,q in padinfo if pn=='GND' and layer in player(e) and not(pc[e['pcb_component_id']].startswith('U_') and q.area>2)]
