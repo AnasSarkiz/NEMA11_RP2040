@@ -1,10 +1,10 @@
 nets 71 split {}
-clearance violations 0 shorts 0 min 0.1536
+clearance violations 0 shorts 0 min 0.15
 paste openings 343 off their pads []
 min trace 0.15
-min hole-hole 0.266 vias 207
+min hole-hole 0.266 vias 211
 min NPTH-copper 0.2
-outline valid True area 586.2 copper inside True min copper-edge 0.25
-vias touching pads 44 ['C_BUCK_IN.pin2', 'C_BUCK_OUT1.pin1', 'C_DRV_LOGIC.pin1', 'C_IADC_A.pin2', 'C_IO33.pin1', 'C_REF.pin2', 'C_VM.pin2', 'C_VREG_IN.pin1', 'D_TVS.pin1', 'R_BUZZER_GATE.pin2', 'R_BUZZER_PD.pin1', 'R_IA.pin2', 'R_IB.pin2', 'R_SLEEP.pin1', 'R_USB_DET_H.pin1', 'TH_NTC.pin2', 'U_DRV.EP', 'U_DRV.SLEEP', 'U_DRV.VDD', 'U_ENCODER.GND', 'U_MCU.GND', 'U_PD.GND']
+outline valid True area 582.4 copper inside True min copper-edge 0.25
+vias touching pads 45 ['C_BUCK_IN.pin2', 'C_BUCK_OUT1.pin1', 'C_DRV_LOGIC.pin1', 'C_IADC_A.pin2', 'C_IO33.pin1', 'C_REF.pin2', 'C_VM.pin2', 'C_VREG_IN.pin1', 'D_STATUS.G_NEG', 'D_TVS.pin1', 'R_BUZZER_GATE.pin2', 'R_BUZZER_PD.pin1', 'R_IA.pin2', 'R_IB.pin2', 'R_SLEEP.pin1', 'R_USB_DET_H.pin1', 'TH_NTC.pin2', 'U_DRV.EP', 'U_DRV.SLEEP', 'U_DRV.VDD', 'U_ENCODER.GND', 'U_MCU.GND', 'U_PD.GND']
 copper in screw keepouts, any layer []
-trace length 807
+trace length 806

@@ -41,7 +41,7 @@ def merge(S):
   return out
 S=merge(S)
 line=lambda s:LineString([(s[3],s[4]),(s[5],s[6])])
-heads=[Point(x,-11.5).buffer(2.8,64) for x in(-11.5,11.5)]
+heads=[Point(x,-11.5).buffer(2.8,64) for x in(-11.5,11.5)]+[Point(0,11.65).buffer(1.5,64).union(box(-1.5,11.65,1.5,13))]   # motor screws, and the lid-screw notch + 0.3 mm
 G=[[(g,n) for g,ls,n,*_ in pads if l in ls]+[(Point(x,y).buffer(.225),n) for n,x,y in V] for l in range(4)]
 prio=['BUCK_SW','LOGIC_IN','PD_VBUS','VBULK','A_PLUS','A_MINUS','B_PLUS','B_MINUS','SENSE1','SENSE2','DATA_VBUS','PD_VHV','GND','V3V3','V1V1','VCP','CP1','CP2','BUCK_BST']
 for n in prio:
