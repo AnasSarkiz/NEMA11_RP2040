@@ -20,6 +20,10 @@ The circuit follows [seveibar/nema17-usb-stepper v0.6.3](https://tscircuit.com/s
 
 ![Schematic](artifacts/schematic.png)
 
+## Update 2026-12-19: notch for a lid screw
+
+The enclosure lid now has its own M2 screw between the two USB ports (enclosure v2.4). The board got a 2.4 mm wide, 1.85 mm deep notch in the USB edge, centred on x = 0. No part and no signal trace moved; only the ground pour and a few ground stitching vias near the edge changed. Copper stays at least 0.25 mm from the notch.
+
 ## Current limit for this motor
 
 The 11HS12-0674S is rated **0.67 A per phase** (5.6 ohm).
