@@ -8,10 +8,9 @@
 
 A two-part cap on the back of a StepperOnline 11HS12-0674S. It keeps the motor's 28.2 mm square and adds 13.2 mm of length. It fits both NEMA11 boards (RP2040 + A4988, and CH32X035 + SS8812T) from the versions with the lid-screw notch on.
 
-## New since v2.1
+## New in v2.4
 
 * **Lid screw:** one M2 × 12 mm self-tapping screw between the USB ports holds the lid to the base. It passes a notch in the board edge and bites 4.3 mm into the base. No nut, no insert.
-* **Open base:** a 2.2 mm rim with nothing under the middle of the board, as on the NEMA14 v0.1.29 two-piece base, so there is room for the encoder.
 * 0.25 mm of room under the USB shells (was 0.05 mm), and more room around the buzzer.
 
 ## What holds what
@@ -21,6 +20,15 @@ A two-part cap on the back of a StepperOnline 11HS12-0674S. It keeps the motor's
 * **Lid to base at the USB end:** the M2 screw, plus two tabs that drop in and slide 0.8 mm towards the ports. The tabs line the lid up before the screw goes in.
 * **Base to motor at the USB end:** two short bolts, hidden under the board.
 * **Lid, base and motor at the other end:** two long bolts through the board's notches.
+
+## Open base
+
+The base is an open frame with no floor, following the two-piece NEMA14 v0.1.29 enclosure: a 2.2 mm rim around the edge and nothing between the encoder and the motor. The nearest plastic is 6.2 mm from the encoder. Unlike the NEMA14 frame, it keeps board supports under the USB ports and along the rear edge, and the side walls that lock the lid. All bottom test pads, BOOT included, can be reached from below before the motor is fitted.
+
+* The shaft end sits 3.0 mm below the motor's flat back, in a recess about 7 mm wide.
+* Magnet: 6 mm across, diametrically magnetised, glued centred on the shaft end. It must turn without touching the bearing ring.
+* Gap to the chip with 0.1 mm of glue: 3.2 mm for a 2.5 mm thick magnet, 2.7 mm for 3 mm, 1.7 mm for 4 mm. The AS5600 wants 0.5 to 3 mm, so use 3 or 4 mm.
+* The AS5600 is not fitted by default (DNP in the board's BOM). Add it to the order to use the encoder.
 
 ## Parts
 
