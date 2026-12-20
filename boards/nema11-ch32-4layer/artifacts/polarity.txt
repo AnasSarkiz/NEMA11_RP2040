@@ -1,0 +1,24 @@
+ok  D_BLOCK anode = VFUSED 
+ok  D_BLOCK cathode = VMOTOR 
+ok  D_TVS pin2 = VMOTOR 
+ok  D_TVS pin1 = GND 
+ok  C_BULK pin1 = VMOTOR 
+ok  C_BULK pin2 = GND 
+ok  D_VBUS cathode = VSYS 
+ok  D_VBUS anode = DATA_VBUS 
+ok  D_VM cathode = VSYS 
+ok  D_VM anode = VFUSED 
+ok  D_PWR cathode = GND 
+ok  D_PWR anode = PWR_LED_A 
+ok  D_STATUS G_NEG = LED_G_K 
+ok  D_STATUS R_NEG = LED_R_K 
+ok  D_STATUS _POS = V3V3 
+ok  D_STATUS B_NEG = LED_B_K 
+ok  BZ1 pin2 = BUZZER_SINK 
+ok  BZ1 pin1 = BUZZER_P 
+ok  D_BUZZER cathode = BUZZER_P 
+ok  D_BUZZER anode = BUZZER_SINK 
+ok  Q_BUZZER pin1 = BUZZER_GATE 
+ok  Q_BUZZER pin2 = BUZZER_SINK 
+ok  Q_BUZZER pin3 = GND 
+pads checked 108 polarity or pin errors 0

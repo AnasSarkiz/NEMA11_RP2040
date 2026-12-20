@@ -1,0 +1,10 @@
+nets 55 split {}
+clearance violations 0 shorts 0 min 0.154
+paste openings 235 off their pads []
+min trace 0.15
+min hole-hole 0.304 vias 173
+min NPTH-copper 0.2
+outline valid True area 582.4 copper inside True min copper-edge 0.25
+vias touching pads 18 ['C_VCP.pin1', 'R_ADC_B.pin2', 'R_ISEN_A.pin2', 'R_ISEN_B.pin2', 'U_DRV.BI0', 'U_DRV.EP', 'U_DRV.ISENA', 'U_DRV.VCP']
+copper in screw keepouts, any layer []
+trace length 459
