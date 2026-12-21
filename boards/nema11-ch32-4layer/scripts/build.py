@@ -248,4 +248,5 @@ for layer in LN:
   for g in sorted(keep,key=lambda g:-g.area):
     ring=lambda r:dict(vertices=[dict(x=round(x,4),y=round(y,4)) for x,y in list(r.coords)[:-1]])
     out.append(dict(type='pcb_copper_pour',shape='brep',pcb_copper_pour_id=f'gnd_{layer}_{np}',layer=layer,covered_with_solder_mask=True,brep_shape=dict(outer_ring=ring(g.exterior),inner_rings=[ring(r) for r in g.interiors]),source_net_id=netid['GND'],source_trace_id=trn.get(netid['GND']),subcircuit_connectivity_map_key=key['GND'],subcircuit_id=SUB)); np+=1
+import schfix; out,nfix=schfix.fix(out); print('schematic: A4 frames centred, long wires replaced by labels:',nfix)
 json.dump(out,open(sys.argv[3],'w'))

@@ -18,7 +18,21 @@
 
 The circuit follows [seveibar/nema17-usb-stepper v0.6.3](https://tscircuit.com/seveibar/nema17-usb-stepper?version=0.6.3#pcb), with the same chips, packages and GPIO map.
 
-![Schematic](artifacts/schematic.png)
+The schematic is split into seven A4 sheets, in the same style as the NEMA14 JST board: a header and footer on each sheet, sections with a short description, and design notes next to the parts they explain.
+
+| Sheet | Contents |
+|---|---|
+| 1 Power & USB-PD | PD port, fuse, SS34, SMAJ22CA, bulk capacitors, VBUS sense, HT7533-1 3.3 V supply, power LED |
+| 2 Programming & USB | data port, boot button, test pads |
+| 3 Controller | CH32X035, decoupling, reset, NTC |
+| 4 Stepper motor driver | SS8812T, charge pump, motor connector |
+| 5 Current limit & sense | VREF dividers and sense resistors, both phases |
+| 6 Status LED & buzzer | RGB LED, buzzer and its MOSFET |
+| 7 Optional encoder (DNP) | AS5600 |
+
+![Schematic, all sheets](artifacts/schematic.png)
+
+Single sheets: [1](artifacts/schematic-sheet-1.png) [2](artifacts/schematic-sheet-2.png) [3](artifacts/schematic-sheet-3.png) [4](artifacts/schematic-sheet-4.png) [5](artifacts/schematic-sheet-5.png) [6](artifacts/schematic-sheet-6.png) [7](artifacts/schematic-sheet-7.png). `scripts/schfix.py` (run by the build) centres each sheet frame and turns the few wires that would cross a whole sheet into net labels.
 
 ## Update 2026-12-21 (2): same parts and connections as Seve's NEMA17
 

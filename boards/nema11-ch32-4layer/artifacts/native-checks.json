@@ -1,6 +1,6 @@
 {
  "checkEachPcbTraceNonOverlapping": [
-  "PCB trace .J_DATA > .GND1 to net.GND overlaps with pcb_keepout \"M2.5 motor screw column and head\" (accidental contact)"
+  "PCB trace .J_PD > .GND1 to net.GND overlaps with pcb_keepout \"M2.5 motor screw column and head\" (accidental contact)"
  ],
  "checkPadPadClearance": [],
  "checkPadTraceClearance": [],
@@ -30,8 +30,8 @@
  "checkCopperToBoardEdgeClearance": [],
  "checkPcbComponentOverlap": [],
  "checkPcbComponentsOutOfBoard": [
-  "Component J_DATA extends outside board boundaries by 0.72mm. Try moving it 0.72mm down to fit within the board edge.",
-  "Component J_PD extends outside board boundaries by 0.72mm. Try moving it 0.72mm down to fit within the board edge."
+  "Component J_PD extends outside board boundaries by 0.72mm. Try moving it 0.72mm down to fit within the board edge.",
+  "Component J_DATA extends outside board boundaries by 0.72mm. Try moving it 0.72mm down to fit within the board edge."
  ],
  "checkPcbCopperOverKeepout": [],
  "checkPcbCourtyardOverKeepout": [],

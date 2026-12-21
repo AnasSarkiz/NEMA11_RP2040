@@ -1,9 +1,9 @@
 ok  D_BLOCK cathode = VMOTOR 
 ok  D_BLOCK anode = VFUSED 
-ok  D_TVS pin1 = VMOTOR 
-ok  D_TVS pin2 = GND 
 ok  C_BULK pin1 = VMOTOR 
 ok  C_BULK pin2 = GND 
+ok  D_TVS pin1 = VMOTOR 
+ok  D_TVS pin2 = GND 
 ok  D_VBUS cathode = VSYS 
 ok  D_VBUS anode = DATA_VBUS 
 ok  D_VM cathode = VSYS 
