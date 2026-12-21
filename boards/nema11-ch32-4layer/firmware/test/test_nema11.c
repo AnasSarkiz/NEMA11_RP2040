@@ -17,7 +17,7 @@ int board_winding_raw(unsigned winding) { return 100 + (int)winding; }
 bool board_power_detached(int mv) { return !attached && mv >= 0 && mv < 2000; }
 bool board_temperature(int *value) { *value = 2300; return true; }
 void board_pd_tick(int mv) {}
-bool board_pd_request(unsigned volts) { return volts == 9 || volts == 12 || volts == 15; }
+bool board_pd_request(unsigned volts) { return volts == 9 || volts == 12 || volts == 15 || volts == 20; }
 unsigned board_pd_requested(void) { return 12; }
 bool board_pd_ready(int mv) { return mv > 10800; }
 const char *board_pd_error(void) { return NULL; }
@@ -155,7 +155,7 @@ int main(void)
 
     assert(ok("{\"cmd\":\"beep\",\"id\":17}") && tone == 4000 && beeping);
     assert(ok("{\"cmd\":\"stop\",\"id\":18}") && !tone && !beeping);
-    assert(ok("{\"cmd\":\"set_pd_voltage\",\"id\":19,\"voltage\":12}") && !ok("{\"cmd\":\"set_pd_voltage\",\"id\":20,\"voltage\":20}"));
+    assert(ok("{\"cmd\":\"set_pd_voltage\",\"id\":19,\"voltage\":12}") && ok("{\"cmd\":\"set_pd_voltage\",\"id\":20,\"voltage\":20}") && !ok("{\"cmd\":\"set_pd_voltage\",\"id\":21,\"voltage\":28}"));
     send_line("status");
     assert(strstr(tx, "ch32x035_ss8812t_nema11") && strstr(tx, "\"current_limit_a\":0.33") && tx[tx_length - 1] == '\n');
     printf("telemetry %u of %zu bytes\n", tx_length, sizeof(tx));

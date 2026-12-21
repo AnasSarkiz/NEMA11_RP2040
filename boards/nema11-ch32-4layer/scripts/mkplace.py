@@ -4,6 +4,9 @@ TOPONLY='U_DRV C_BULK'.split()
 BOTONLY=[n for n in N if n.startswith('TP_')]+['BZ1']
 JY=12.3+0.72-5.179
 # same places as on the RP2040 board, so the enclosure still fits
+import os
+KEEP={l.split()[0]:(float(l.split()[1]),float(l.split()[2]),int(l.split()[3]),int(l.split()[4])) for l in open(os.environ['KEEP'])} if os.environ.get('KEEP') else {}   # parts that stay where they were
+FREE=os.environ.get('FREE','').split()
 FIX={'J_DATA':(-6.425,JY,180,0),'J_PD':(6.425,JY,180,0),'U_ENCODER':(0,0,0,1),'J_MOTOR':(-9.2,-5.2,270,0),'D_STATUS':(-.15,8.75,0,0),'D_PWR':(-10.55,1.35,90,0),'TP_BOOT':(-7.9,8,0,1),'TP_BOOT_DP':(-5.36,8,0,1)}
 P=[
 ('C_VDD1.pin1','U_MCU.VDD',8),('C_VDD1.pin2','U_MCU.GND',3),('C_VDD2.pin1','U_MCU.VDD',4),('C_RST.pin1','U_MCU.PC3',2),
@@ -13,7 +16,8 @@ P=[
 ('C_VREF_A.pin1','U_DRV.AVREF',4),('C_VREF_B.pin1','U_DRV.BVREF',4),('R_VREF_A_G.pin1','C_VREF_A.pin1',1.5),('R_VREF_B_G.pin1','C_VREF_B.pin1',1.5),
 ('C_VM1.pin1','U_DRV.VMA',2),('C_VM2.pin1','U_DRV.VMB',2),('C_BULK.pin1','U_DRV.VMB',1),('D_BLOCK.pin2','C_BULK.pin1',2),('D_TVS.pin2','C_BULK.pin1',2),
 ('F_PWR.pin1','J_PD.VBUS1',2),('D_BLOCK.pin1','F_PWR.pin2',3),('D_VM.pin1','F_PWR.pin2',1.5),
-('C_VSYS.pin1','U_LDO.VIN',4),('C_VSYS.pin2','U_LDO.GND',1),('C_3V3.pin1','U_LDO.VOUT',4),('C_3V3.pin2','U_LDO.GND',1),
+('C_BUCK_IN.pin1','U_BUCK.VIN',6),('C_BUCK_IN.pin2','U_BUCK.GND',4),('C_BOOTSTRAP.pin1','U_BUCK.BST',5),('C_BOOTSTRAP.pin2','U_BUCK.SW',5),('L_BUCK.pin1','U_BUCK.SW',6),
+('C_BUCK_OUT1.pin1','L_BUCK.pin2',4),('C_BUCK_OUT2.pin1','L_BUCK.pin2',3),('C_BUCK_OUT1.pin2','U_BUCK.GND',2),('R_FB_BOT.pin1','U_BUCK.FB',4),('R_FB_TOP.pin2','U_BUCK.FB',4),
 ('R_ADC_A.pin1','R_ISEN_A.pin1',2),('R_ADC_B.pin1','R_ISEN_B.pin1',2),('C_ADC_A.pin1','U_MCU.PA4',3),('C_ADC_B.pin1','U_MCU.PA5',3),('C_NTC.pin1','U_MCU.PA6',3),('C_VBUS_SENSE.pin1','U_MCU.PB0',3),
 ('C_ESD.pin1','U_ESD.VBUS',3),('U_ESD.DP1','J_DATA.DP1',1.5),('D_BUZZER.pin2','BZ1.pin1',2),('D_BUZZER.pin1','BZ1.pin2',2),('C_BUZZER.pin1','R_BUZZER.pin1',2),
 ('C_ENCODER.pin1','U_ENCODER.VDD3V3',2),('C_ENCODER_BULK.pin1','U_ENCODER.VDD5V',1.5),('TH_NTC.pin2','U_DRV.EP',3)]
@@ -23,7 +27,8 @@ def pin(s):
   for k,p in enumerate(c['pads']):
     if p['pin']==b: return N[a],k
   raise Exception(s)
-BIG={'U_MCU':.35,'U_DRV':.38,'U_LDO':.18,'U_ESD':.2,'J_PD':.15,'J_DATA':.15,'J_MOTOR':.2}
+BIG={'U_MCU':.35,'U_DRV':.38,'U_BUCK':.18,'L_BUCK':.15,'U_ESD':.2,'J_PD':.15,'J_DATA':.15,'J_MOTOR':.2}
+FIX={**{k:v for k,v in KEEP.items() if k in N and k not in FREE},**FIX}
 L=[]
 L.append(str(len(C)))
 for i,c in enumerate(C):

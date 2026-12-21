@@ -112,7 +112,7 @@ void board_io_init(void)
 
 bool board_pd_request(unsigned volts)
 {
-    if (volts != 9 && volts != 12 && volts != 15) return false;
+    if (volts != 9 && volts != 12 && volts != 15 && volts != 20) return false;
     requested = volts;
     sent = accepted = false;
     pd_error = NULL;

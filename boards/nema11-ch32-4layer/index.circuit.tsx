@@ -42,7 +42,6 @@ const pins = (l: string[]) => Object.fromEntries(l.map((s, i) => [`pin${i + 1}`,
 const usbGnd = { GND1: "GND", GND2: "GND", EH1: "GND", EH2: "GND", EH3: "GND", EH4: "GND" }
 const usbPins = Object.fromEntries(F.J_DATA.elements.filter((e: any) => e.pin_number).map((e: any) => [`pin${e.pin_number}`, e.port_hints[0]])) as any
 const labels = (k: string) => Object.fromEntries(F[k].elements.filter((e: any) => e.pin_number).map((e: any) => [`pin${e.pin_number}`, e.port_hints[0]])) as any
-const ldoPins = { pin1: "GND", pin2: "VIN", pin3: "VOUT", pin4: "TAB" } as any
 const usbSides = (right: boolean) => ({
   leftSide: { direction: "top-to-bottom" as const, pins: ["VBUS1", "VBUS2", "CC1", "CC2", "DP1", "DP2", "DM1", "DM2"] },
   rightSide: { direction: "top-to-bottom" as const, pins: ["SBU1", "SBU2", "GND1", "GND2", "EH1", "EH2", "EH3", "EH4"] },
@@ -52,7 +51,7 @@ export default () => (
   <board width="24.6mm" height="24.6mm" layers={4} thickness="1.6mm" routingDisabled schAutoLayoutEnabled={false} minTraceWidth={0.15}>
     {["GND", "V3V3", "VSYS", "DATA_VBUS", "PD_VBUS", "VFUSED", "VMOTOR"].map((s) => <net key={s} name={s} isGroundNet={s === "GND"} isPowerNet={s !== "GND"} />)}
     <T t="NEMA11 USB-C STEPPER CONTROLLER  CH32X035 + SS8812T" x={-19} y={14.6} s={0.45} />
-    <T t={"Motor 11HS12-0674S: 0.67 A per phase. Hardware ceiling 0.66 A peak = 3.3 V x 10k/(30k+10k) / (5 x 0.25 ohm). SS8812T needs VM of 8.2 V or more: use a 9, 12 or 15 V USB-PD supply."} x={-19} y={13.9} s={0.22} />
+    <T t={"Motor 11HS12-0674S: 0.67 A per phase. Hardware ceiling 0.66 A peak = 3.3 V x 10k/(30k+10k) / (5 x 0.25 ohm). SS8812T needs VM of 8.2 V or more: use a 9, 12, 15 or 20 V USB-PD supply. 3.3 V comes from an AP63200 buck (3.8 to 32 V in), so 20 V does not overheat it."} x={-19} y={13.9} s={0.22} />
 
     <T t="DATA USB-C" x={-19} y={12.9} />
     <chip name="J_DATA" {...part("J_DATA")} pinLabels={usbPins} noConnect={["SBU1", "SBU2"]} {...grid()} schX={-15.4} schY={10.4} schPinArrangement={usbSides(false)}
@@ -81,14 +80,19 @@ export default () => (
     <R name="R_VBUS_BOT" {...r10k} a="VBUS_SENSE" b="GND" x={-6.2} y={4.9} />
     <C name="C_VBUS_SENSE" {...c100n} a="VBUS_SENSE" x={-3.2} y={5.4} />
 
-    <T t="3.3 V LOGIC SUPPLY, FROM EITHER PORT" x={-19} y={-0.1} />
+    <T t="3.3 V LOGIC SUPPLY, FROM EITHER PORT (BUCK, 3.8-32 V IN)" x={-19} y={-0.1} />
     <diode name="D_VBUS" {...part("D_BUZZER", "C2128", "1N4148WS")} {...pol("D_BUZZER")} {...grid()} schX={-16.8} schY={-1.4} connections={nets({ pin1: "DATA_VBUS", pin2: "VSYS" })} />
     <diode name="D_VM" {...part("D_BUZZER", "C2128", "1N4148WS")} {...pol("D_BUZZER")} {...grid()} schX={-16.8} schY={-2.6} connections={nets({ pin1: "VFUSED", pin2: "VSYS" })} />
-    <C name="C_VSYS" {...c1u50} a="VSYS" x={-13.6} y={-2} />
-    <chip name="U_LDO" {...power(["VIN"], ["GND"])} {...part("U_LDO")} pinLabels={ldoPins} {...grid()} schX={-10.4} schY={-1.8}
-      schPinArrangement={{ leftSide: { direction: "top-to-bottom", pins: ["VIN", "TAB"] }, rightSide: { direction: "top-to-bottom", pins: ["VOUT", "GND"] } }}
-      connections={nets({ GND: "GND", VIN: "VSYS", TAB: "VSYS", VOUT: "V3V3" })} />
-    <C name="C_3V3" v="10uF" k="C_BUZZER" a="V3V3" x={-7.2} y={-2} />
+    <C name="C_BUCK_IN" v="10uF" k="C_BUCK_IN" max={50} a="VSYS" x={-13.6} y={-2} />
+    <chip name="U_BUCK" {...power(["VIN"], ["GND"])} {...part("U_BUCK")} pinLabels={labels("U_BUCK")} {...grid()} schX={-10.4} schY={-1.8}
+      schPinArrangement={{ leftSide: { direction: "top-to-bottom", pins: ["VIN", "EN", "GND"] }, rightSide: { direction: "top-to-bottom", pins: ["BST", "SW", "FB"] } }}
+      connections={nets({ VIN: "VSYS", EN: "VSYS", GND: "GND", BST: "BUCK_BST", SW: "BUCK_SW", FB: "BUCK_FB" })} />
+    <C name="C_BOOTSTRAP" {...c100n} a="BUCK_BST" b="BUCK_SW" x={-8.2} y={-0.6} />
+    <inductor name="L_BUCK" inductance="4.7uH" {...part("L_BUCK")} {...grid()} schX={-6.6} schY={-1.4} connections={nets({ pin1: "BUCK_SW", pin2: "V3V3" })} />
+    <R name="R_FB_TOP" v="47k" jlc="C25792" mpn="0402WGF4702TCE" a="V3V3" b="BUCK_FB" x={-8.2} y={-3.2} />
+    <R name="R_FB_BOT" v="15k" jlc="C25756" mpn="0402WGF1502TCE" a="BUCK_FB" b="GND" x={-8.2} y={-4.4} />
+    <C name="C_BUCK_OUT1" v="22uF" k="C_BUCK_OUT1" a="V3V3" x={-5.4} y={-4.4} />
+    <C name="C_BUCK_OUT2" v="22uF" k="C_BUCK_OUT1" a="V3V3" x={-4.2} y={-4.4} />
     <led name="D_PWR" color="red" {...part("D_PWR")} {...pol("D_PWR")} {...grid()} schX={-3.6} schY={-2.6} connections={nets({ pin1: "PWR_LED_A", pin2: "GND" })} />
     <R name="R_PWR_LED" v="330" jlc="C25104" mpn="0402WGF3300TCE" a="V3V3" b="PWR_LED_A" x={-3.6} y={-1.4} />
 

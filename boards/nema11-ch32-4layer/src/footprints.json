@@ -4555,5 +4555,455 @@
    "rot": 0,
    "z": 0.8
   }
+ },
+ "U_BUCK": {
+  "jlc": "C2071868",
+  "mpn": "AP63200WU-7",
+  "elements": [
+   {
+    "type": "pcb_smtpad",
+    "shape": "rect",
+    "width": 0.5500116,
+    "height": 1.0999978,
+    "x": -0.94996,
+    "y": 1.1999,
+    "port_hints": [
+     "BST"
+    ],
+    "pin_number": 6,
+    "layer": "top"
+   },
+   {
+    "type": "pcb_smtpad",
+    "shape": "rect",
+    "width": 0.5500116,
+    "height": 1.0999978,
+    "x": 0.0,
+    "y": 1.1999,
+    "port_hints": [
+     "SW"
+    ],
+    "pin_number": 5,
+    "layer": "top"
+   },
+   {
+    "type": "pcb_smtpad",
+    "shape": "rect",
+    "width": 0.5500116,
+    "height": 1.0999978,
+    "x": 0.94996,
+    "y": 1.1999,
+    "port_hints": [
+     "GND"
+    ],
+    "pin_number": 4,
+    "layer": "top"
+   },
+   {
+    "type": "pcb_smtpad",
+    "shape": "rect",
+    "width": 0.5500116,
+    "height": 1.0999978,
+    "x": 0.94996,
+    "y": -1.1999,
+    "port_hints": [
+     "VIN"
+    ],
+    "pin_number": 3,
+    "layer": "top"
+   },
+   {
+    "type": "pcb_smtpad",
+    "shape": "rect",
+    "width": 0.5500116,
+    "height": 1.0999978,
+    "x": 0.0,
+    "y": -1.1999,
+    "port_hints": [
+     "EN"
+    ],
+    "pin_number": 2,
+    "layer": "top"
+   },
+   {
+    "type": "pcb_smtpad",
+    "shape": "rect",
+    "width": 0.5500116,
+    "height": 1.0999978,
+    "x": -0.94996,
+    "y": -1.1999,
+    "port_hints": [
+     "FB"
+    ],
+    "pin_number": 1,
+    "layer": "top"
+   },
+   {
+    "type": "pcb_silkscreen_path",
+    "layer": "top",
+    "stroke_width": 0.1,
+    "route": [
+     {
+      "x": 1.5,
+      "y": -0.57186
+     },
+     {
+      "x": 1.5,
+      "y": -0.8
+     },
+     {
+      "x": 1.42911,
+      "y": -0.8
+     }
+    ]
+   },
+   {
+    "type": "pcb_silkscreen_path",
+    "layer": "top",
+    "stroke_width": 0.1,
+    "route": [
+     {
+      "x": 1.5,
+      "y": 0.57186
+     },
+     {
+      "x": 1.5,
+      "y": 0.8
+     },
+     {
+      "x": 1.42911,
+      "y": 0.8
+     }
+    ]
+   },
+   {
+    "type": "pcb_silkscreen_path",
+    "layer": "top",
+    "stroke_width": 0.1,
+    "route": [
+     {
+      "x": -1.5,
+      "y": -0.57206
+     },
+     {
+      "x": -1.5,
+      "y": -0.8
+     },
+     {
+      "x": -1.42911,
+      "y": -0.8
+     }
+    ]
+   },
+   {
+    "type": "pcb_silkscreen_path",
+    "layer": "top",
+    "stroke_width": 0.1,
+    "route": [
+     {
+      "x": -1.5,
+      "y": 0.57226
+     },
+     {
+      "x": -1.5,
+      "y": 0.8
+     },
+     {
+      "x": -1.42911,
+      "y": 0.8
+     }
+    ]
+   },
+   {
+    "type": "pcb_silkscreen_path",
+    "layer": "top",
+    "stroke_width": 0.1,
+    "route": [
+     {
+      "x": 1.5,
+      "y": 0.57186
+     },
+     {
+      "x": 1.5,
+      "y": -0.57186
+     }
+    ]
+   },
+   {
+    "type": "pcb_silkscreen_path",
+    "layer": "top",
+    "stroke_width": 0.1,
+    "route": [
+     {
+      "x": -1.5,
+      "y": -0.57206
+     },
+     {
+      "x": -1.5,
+      "y": 0.57226
+     }
+    ]
+   },
+   {
+    "type": "pcb_courtyard_outline",
+    "layer": "top",
+    "outline": [
+     {
+      "x": -1.70001,
+      "y": 1.99989
+     },
+     {
+      "x": 1.69998,
+      "y": 1.99989
+     },
+     {
+      "x": 1.69998,
+      "y": -1.99989
+     },
+     {
+      "x": -1.70001,
+      "y": -1.99989
+     },
+     {
+      "x": -1.70001,
+      "y": 1.99989
+     }
+    ]
+   }
+  ],
+  "cad": {
+   "model_obj_url": "https://modelcdn.tscircuit.com/easyeda_models/assets/C780769.obj?cachebust_origin=",
+   "model_step_url": "https://modelcdn.tscircuit.com/easyeda_models/assets/C780769.step?cachebust_origin=",
+   "model_origin_alignment": "center_of_component_on_board_surface",
+   "anchor_alignment": "center_of_component_on_board_surface",
+   "model_origin_position": {
+    "x": 1.2700000070253736e-05,
+    "y": 0,
+    "z": -0.62
+   },
+   "dx": 0.0,
+   "dy": 0.0,
+   "z": 0.8,
+   "rot": 0
+  }
+ },
+ "L_BUCK": {
+  "jlc": "C167806",
+  "mpn": "FNR4018S4R7MT",
+  "elements": [
+   {
+    "type": "pcb_smtpad",
+    "shape": "rect",
+    "width": 1.3999972,
+    "height": 4.1999916,
+    "x": -1.40005,
+    "y": 0.0,
+    "port_hints": [
+     "pin1"
+    ],
+    "pin_number": 1,
+    "layer": "top"
+   },
+   {
+    "type": "pcb_courtyard_outline",
+    "layer": "top",
+    "outline": [
+     {
+      "x": -2.35005,
+      "y": 2.35
+     },
+     {
+      "x": 2.35005,
+      "y": 2.35
+     },
+     {
+      "x": 2.35005,
+      "y": -2.35
+     },
+     {
+      "x": -2.35005,
+      "y": -2.35
+     },
+     {
+      "x": -2.35005,
+      "y": 2.35
+     }
+    ]
+   },
+   {
+    "type": "pcb_smtpad",
+    "shape": "rect",
+    "width": 1.3999972,
+    "height": 4.1999916,
+    "x": 1.40005,
+    "y": 0.0,
+    "port_hints": [
+     "pin2"
+    ],
+    "pin_number": 2,
+    "layer": "top"
+   }
+  ],
+  "cad": {
+   "model_obj_url": "https://modelcdn.tscircuit.com/easyeda_models/assets/C780206.obj?cachebust_origin=",
+   "model_step_url": "https://modelcdn.tscircuit.com/easyeda_models/assets/C780206.step?cachebust_origin=",
+   "model_origin_alignment": "center_of_component_on_board_surface",
+   "anchor_alignment": "center_of_component_on_board_surface",
+   "model_origin_position": {
+    "x": 0,
+    "y": 0.02499999999999991,
+    "z": -0.02
+   },
+   "dx": 0.0,
+   "dy": 0.0,
+   "z": 0.8,
+   "rot": 0
+  }
+ },
+ "C_BUCK_IN": {
+  "jlc": "C13585",
+  "mpn": "CL31A106KBHNNNE",
+  "elements": [
+   {
+    "type": "pcb_smtpad",
+    "shape": "rect",
+    "width": 1.485011,
+    "height": 1.7279874,
+    "x": 1.59258,
+    "y": -0.0,
+    "port_hints": [
+     "pin2"
+    ],
+    "pin_number": 2,
+    "layer": "top"
+   },
+   {
+    "type": "pcb_smtpad",
+    "shape": "rect",
+    "width": 1.485011,
+    "height": 1.7279874,
+    "x": -1.59258,
+    "y": 0.0,
+    "port_hints": [
+     "pin1"
+    ],
+    "pin_number": 1,
+    "layer": "top"
+   },
+   {
+    "type": "pcb_courtyard_outline",
+    "layer": "top",
+    "outline": [
+     {
+      "x": -2.58509,
+      "y": 1.11399
+     },
+     {
+      "x": 2.58509,
+      "y": 1.11399
+     },
+     {
+      "x": 2.58509,
+      "y": -1.11399
+     },
+     {
+      "x": -2.58509,
+      "y": -1.11399
+     },
+     {
+      "x": -2.58509,
+      "y": 1.11399
+     }
+    ]
+   }
+  ],
+  "cad": {
+   "model_obj_url": "https://modelcdn.tscircuit.com/easyeda_models/assets/C13585.obj?cachebust_origin=",
+   "model_step_url": "https://modelcdn.tscircuit.com/easyeda_models/assets/C13585.step?cachebust_origin=",
+   "model_origin_alignment": "center_of_component_on_board_surface",
+   "anchor_alignment": "center_of_component_on_board_surface",
+   "model_origin_position": {
+    "x": 0,
+    "y": 0,
+    "z": -0.65
+   },
+   "dx": -0.0,
+   "dy": 0.0,
+   "z": 0.8,
+   "rot": 0
+  }
+ },
+ "C_BUCK_OUT1": {
+  "jlc": "C45783",
+  "mpn": "CL21A226MAQNNNE",
+  "elements": [
+   {
+    "type": "pcb_smtpad",
+    "shape": "rect",
+    "width": 1.4100048,
+    "height": 1.35001,
+    "x": 1.0,
+    "y": -0.0,
+    "port_hints": [
+     "pin2"
+    ],
+    "pin_number": 2,
+    "layer": "top"
+   },
+   {
+    "type": "pcb_smtpad",
+    "shape": "rect",
+    "width": 1.4100048,
+    "height": 1.35001,
+    "x": -1.0,
+    "y": 0.0,
+    "port_hints": [
+     "pin1"
+    ],
+    "pin_number": 1,
+    "layer": "top"
+   },
+   {
+    "type": "pcb_courtyard_outline",
+    "layer": "top",
+    "outline": [
+     {
+      "x": -1.955,
+      "y": 0.92501
+     },
+     {
+      "x": 1.955,
+      "y": 0.92501
+     },
+     {
+      "x": 1.955,
+      "y": -0.92501
+     },
+     {
+      "x": -1.955,
+      "y": -0.92501
+     },
+     {
+      "x": -1.955,
+      "y": 0.92501
+     }
+    ]
+   }
+  ],
+  "cad": {
+   "model_obj_url": "https://modelcdn.tscircuit.com/easyeda_models/assets/C45783.obj?cachebust_origin=",
+   "model_step_url": "https://modelcdn.tscircuit.com/easyeda_models/assets/C45783.step?cachebust_origin=",
+   "model_origin_alignment": "center_of_component_on_board_surface",
+   "anchor_alignment": "center_of_component_on_board_surface",
+   "model_origin_position": {
+    "x": 0,
+    "y": -1.2700000070253736e-05,
+    "z": -0.65
+   },
+   "dx": -0.0,
+   "dy": 0.0,
+   "z": 0.8,
+   "rot": 0
+  }
  }
 }

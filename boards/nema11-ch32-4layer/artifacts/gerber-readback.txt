@@ -1,7 +1,7 @@
-F_Cu copper mm2 412.3; In1_Cu copper mm2 522.2; In2_Cu copper mm2 494.0; B_Cu copper mm2 428.7; 
-plated hits 181
-pads missing copper 0 | nets open: set() | shorts: [] | nets 55
+F_Cu copper mm2 408.5; In1_Cu copper mm2 518.4; In2_Cu copper mm2 478.1; B_Cu copper mm2 411.2; 
+plated hits 185
+pads missing copper 0 | nets open: set() | shorts: [] | nets 58
 F_SilkScreen over mask openings mm2 0.0 off board 0
 B_SilkScreen over mask openings mm2 0.0 off board 0
-F_Paste outside mask openings mm2 0.0 of 58.8
-B_Paste outside mask openings mm2 0.0 of 27.8
+F_Paste outside mask openings mm2 0.0 of 60.6
+B_Paste outside mask openings mm2 0.0 of 39.1

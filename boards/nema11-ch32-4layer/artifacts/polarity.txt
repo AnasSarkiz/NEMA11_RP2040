@@ -21,4 +21,4 @@ ok  D_BUZZER anode = BUZZER_SINK
 ok  Q_BUZZER pin1 = BUZZER_GATE 
 ok  Q_BUZZER pin2 = BUZZER_SINK 
 ok  Q_BUZZER pin3 = GND 
-pads checked 108 polarity or pin errors 0
+pads checked 104 polarity or pin errors 0

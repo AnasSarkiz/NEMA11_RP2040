@@ -8,7 +8,7 @@
  "checkSameNetViaSpacing": [],
  "checkHoleTraceClearance": [],
  "checkViasInPads": [
-  "Via hole at (-3.75mm, -3.80mm) overlaps SMD pad U_DRV.BI0 at (-3.83mm, -4.40mm)",
+  "Via hole at (-3.85mm, -3.75mm) overlaps SMD pad U_DRV.BI0 at (-3.83mm, -4.40mm)",
   "Via hole at (-3.45mm, -6.55mm) overlaps SMD pad R_ISEN_A.pin2 at (-3.05mm, -6.02mm)",
   "Via hole at (-1.60mm, -8.20mm) overlaps SMD pad U_DRV.EP at (-0.90mm, -7.25mm)",
   "Via hole at (-1.60mm, -7.25mm) overlaps SMD pad U_DRV.EP at (-0.90mm, -7.25mm)",
@@ -20,8 +20,6 @@
   "Via hole at (-0.20mm, -6.30mm) overlaps SMD pad U_DRV.EP at (-0.90mm, -7.25mm)",
   "Via hole at (0.45mm, -7.00mm) overlaps SMD pad U_DRV.EP at (-0.90mm, -7.25mm)",
   "Via hole at (0.45mm, -7.00mm) overlaps SMD pad R_ISEN_B.pin2 at (1.25mm, -6.47mm)",
-  "Via hole at (-1.95mm, -9.60mm) overlaps SMD pad U_DRV.ISENA at (-1.88mm, -10.10mm)",
-  "Via hole at (-0.30mm, -9.00mm) overlaps SMD pad R_ADC_B.pin2 at (-0.10mm, -8.82mm)",
   "Via hole at (-3.85mm, -10.25mm) overlaps SMD pad U_DRV.VCP at (-3.83mm, -10.10mm)",
   "Via hole at (-3.85mm, -10.25mm) overlaps SMD pad C_VCP.pin1 at (-3.72mm, -10.10mm)"
  ],

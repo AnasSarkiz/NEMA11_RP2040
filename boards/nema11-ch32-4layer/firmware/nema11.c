@@ -163,7 +163,7 @@ static void telemetry(void)
     tx_length = mini_snprintf(tx, sizeof(tx),
         "{\"type\":\"telemetry\",\"protocol\":3,\"board_id\":\"ch32x035_ss8812t_nema11\","
         "\"board\":\"NEMA11\",\"device_name\":\"NEMA11\",\"device_id\":\"nema11-%08x%08x%08x\","
-        "\"firmware\":\"native-c-ch32\",\"firmware_version\":\"0.1.0\",\"mcu\":\"CH32X035G8R6\",\"driver\":\"SS8812T\","
+        "\"firmware\":\"native-c-ch32\",\"firmware_version\":\"0.1.1\",\"mcu\":\"CH32X035G8R6\",\"driver\":\"SS8812T\","
         "\"temperature_c\":%s,\"sensor_error\":%s,\"driver_fault_asserted\":%s,\"led_color\":\"%s\","
         "\"pd_voltage_measured\":%s,\"pd_voltage_requested\":%u,\"current_limit_a\":%s,\"buzzer_on\":%s,\"motor_power_ready\":%s,"
         "\"pd_state\":%u,\"pd_source_profiles\":%u,"
@@ -173,7 +173,7 @@ static void telemetry(void)
         "\"capabilities\":{\"resolutions\":{\"full\":1,\"half\":2,\"quarter\":4},"
         "\"full_steps_per_revolution\":200,\"min_speed_sps\":1,\"max_speed_sps\":%u,\"max_steps\":%u,"
         "\"start_below_c\":60,\"shutdown_c\":75,\"heartbeat_timeout_ms\":1500,"
-        "\"pd_voltages\":[9,12,15],\"pd_settle_ms\":2200,\"protected_rail_voltage_supported\":false,\"buzzer_hz\":4000,"
+        "\"pd_voltages\":[9,12,15,20],\"pd_settle_ms\":2200,\"protected_rail_voltage_supported\":false,\"buzzer_hz\":4000,"
         "\"current_measurement_supported\":false,\"bootloader_supported\":true,\"identify_led_supported\":true,"
         "\"acceleration_supported\":true,\"min_acceleration_sps2\":10,\"max_acceleration_sps2\":4000,"
         "\"jog_update_supported\":true,\"deceleration_supported\":true,\"hold_position_supported\":true}}\n",
@@ -372,7 +372,7 @@ static void command(void)
         } else if (mode == FINITE) error = "Motor is running a finite move";
     } else if (matches(cmd, "set_pd_voltage", true)) {
         if (mode != IDLE) error = "Stop the motor before changing voltage";
-        else if (!board_pd_request((unsigned)number(&request, "voltage", 1, 0))) error = "Choose 9, 12 or 15 V";
+        else if (!board_pd_request((unsigned)number(&request, "voltage", 1, 0))) error = "Choose 9, 12, 15 or 20 V";
         else driver_fault = false;
     } else if (matches(cmd, "identify", true)) {
         identifying = true;
