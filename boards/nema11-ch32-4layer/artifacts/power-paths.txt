@@ -1,0 +1,15 @@
+   5.7 mOhm  J_PD.VBUS1 > F_PWR.pin1
+   0.6 mOhm  F_PWR.pin2 > D_BLOCK.anode
+   2.3 mOhm  D_BLOCK.cathode > C_BULK.pin1
+  24.7 mOhm  C_BULK.pin1 > U_DRV.VMA
+  14.5 mOhm  C_BULK.pin1 > U_DRV.VMB
+   1.6 mOhm  C_VMA.pin1 > U_DRV.VMA
+   3.9 mOhm  C_VMB.pin1 > U_DRV.VMB
+   7.4 mOhm  C_VM1.pin1 > U_DRV.VMA
+   3.3 mOhm  C_VM2.pin1 > U_DRV.VMB
+   2.2 mOhm  U_DRV.ISENA > R_ISEN_A.pin1
+   4.7 mOhm  U_DRV.ISENB > R_ISEN_B.pin1
+  10.4 mOhm  U_DRV.AOUT1 > J_MOTOR.A_PLUS
+  28.1 mOhm  U_DRV.AOUT2 > J_MOTOR.A_MINUS
+  28.3 mOhm  U_DRV.BOUT1 > J_MOTOR.B_PLUS
+  24.4 mOhm  U_DRV.BOUT2 > J_MOTOR.B_MINUS

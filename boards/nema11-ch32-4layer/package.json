@@ -1,0 +1,7 @@
+{
+  "name": "nema11-ch32",
+  "version": "0.1.3",
+  "private": true,
+  "main": "index.circuit.json",
+  "description": "NEMA11 stepper controller with CH32X035 and SS8812T, 24.6 x 24.6 mm, 4 layers. Prototype, not yet hardware-tested."
+}
