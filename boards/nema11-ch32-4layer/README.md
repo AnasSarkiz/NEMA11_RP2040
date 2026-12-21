@@ -10,7 +10,7 @@
 | USB-PD | CH224A chip | built into the CH32X035 |
 | 3.3 V supply | buck converter | HT7533-1 linear regulator, as on Seve's NEMA17 |
 | Finest step | 1/16 | **1/4** |
-| Placed parts | 97 | 65 |
+| Placed parts | 97 | 68 |
 | Trace length | 807 mm | 485 mm |
 | Size, USB ports, screws, motor plug, LEDs, enclosure | same | same |
 
@@ -28,7 +28,7 @@ The schematic is split into seven A4 sheets, in the same style as the NEMA14 JST
 | 4 Stepper motor driver | SS8812T, charge pump, motor connector |
 | 5 Current limit & sense | VREF dividers and sense resistors, both phases |
 | 6 Status LED & buzzer | RGB LED, buzzer and its MOSFET |
-| 7 Optional encoder (DNP) | AS5600 |
+| 7 Shaft encoder | AS5600 angle sensor, fitted |
 
 ![Schematic, all sheets](artifacts/schematic.png)
 
@@ -72,6 +72,10 @@ The 11HS12-0674S is rated **0.67 A per phase** (5.6 ohm).
 | Status LED, motor capacitors, diodes, TVS, boot button, regulator, USB protection | | same as Seve's | |
 | Power LED | none | red LED + 330 ohm | kept on request |
 | Connectors | | TYPE-C-31-M-12 x 2, JST SH 4-pin | kept so the enclosure fits |
+
+## Shaft encoder (fitted)
+
+The AS5600 magnetic angle sensor (U_ENCODER, LCSC C499458 AS5600-ASOT, the tape-and-reel version of AS5600-ASOM) and its 100 nF and 1 uF capacitors are now assembled. The board is assembled on both sides anyway, so they add only the part cost. It sits on the bottom side on the motor axis and talks I2C (address 0x36) on PC18/PC19, the same pins as SWD, with 5.1 k pull-ups. It needs a diametric magnet on the rear shaft end of the motor. The firmware does not read it yet.
 
 ## Power
 
@@ -130,7 +134,7 @@ Native `@tscircuit/checks` 0.0.286 leaves 17 findings, all expected: 14 vias in 
 | Via covering | **Epoxy filled & capped (required)** |
 | Min trace / space | 0.15 / 0.15 mm |
 | Vias | 0.3 mm hole, 0.45 mm pad |
-| Assembly | **Standard PCBA, both sides**, 20 parts top and 45 bottom |
+| Assembly | **Standard PCBA, both sides**, 20 parts top and 48 bottom |
 
 * LCSC stock seen on 2026-12-21: SS34 (C2891718) 37,460; SMAJ22CA (C2842387) 4,960; 1N4148W (C81598) about 1.58 million; TS-1187A (C318884) over 370,000; NH-B1515RGBA-GF (C52212029) 109,200; HT7533-1 (C347186) 219,340; 1 uF 50 V 0603 (C7472958) 294,900; 10 uF 0603 (C33546003) 241,250; 100 ohm 0603 (C22775) over 4 million. Earlier: SS8812T-ET-TP 2,261, CH32X035G8R6 704. Confirm the BOM in JLCPCB before paying.
 * In the JLCPCB preview, check pin 1 of U_MCU and U_DRV and the direction of every diode and LED. The SS34, 1N4148W, SMAJ22CA, boot button and RGB LED use generic land patterns here (the supplier model server was blocked), so check their rotation especially.

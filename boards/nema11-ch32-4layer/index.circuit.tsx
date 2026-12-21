@@ -216,17 +216,17 @@ export default () => (
       <T t="R_BUZZER 100 ohm limits the coil current to about 28 mA peak, to keep the 3.3 V regulator cool." x={17} y={4.4} />
     </schematicsheet>
 
-    <schematicsheet name="07 Optional encoder (DNP)" displayName="Optional encoder (DNP)" sheetIndex={6} sheetSize="A4">
-      <Frame i={7} title="Optional encoder (DNP)" sub="AS5600 magnetic angle sensor on the motor axis, on the bottom side. Not fitted" />
-      <Sec x={0.6} t="Shaft encoder" d="I2C on the SWD pins (PC18 SDA, PC19 SCL); fit U_ENCODER, C_ENCODER and C_ENCODER_BULK to use it" />
-      <chip name="U_ENCODER" {...power(["VDD5V", "VDD3V3"], ["GND"])} doNotPlace {...part("U_ENCODER")} pinLabels={labels("U_ENCODER")} noConnect={["OUT", "PGO"]} {...grid()} schX={5} schY={13.4}
+    <schematicsheet name="07 Shaft encoder" displayName="Shaft encoder" sheetIndex={6} sheetSize="A4">
+      <Frame i={7} title="Shaft encoder" sub="AS5600 magnetic angle sensor on the motor axis, bottom side. Fitted (the board is assembled on both sides anyway)" />
+      <Sec x={0.6} t="Shaft encoder" d="I2C on the SWD pins (PC18 SDA, PC19 SCL), address 0x36; 3.3 V supply, VDD5V tied to VDD3V3 as the datasheet allows" />
+      <chip name="U_ENCODER" {...power(["VDD5V", "VDD3V3"], ["GND"])} {...part("U_ENCODER", "C499458", "AS5600-ASOT")} pinLabels={labels("U_ENCODER")} noConnect={["OUT", "PGO"]} {...grid()} schX={5} schY={13.4}
       schPinArrangement={{ leftSide: { direction: "top-to-bottom", pins: ["VDD5V", "VDD3V3", "DIR", "GND"] }, rightSide: { direction: "top-to-bottom", pins: ["SDA", "SCL", "OUT", "PGO"] } }}
       connections={nets({ VDD5V: "V3V3", VDD3V3: "V3V3", GND: "GND", DIR: "GND", SDA: "SWDIO_SDA", SCL: "SWCLK_SCL" })} />
-      <C name="C_ENCODER" {...c100n} dnp a="V3V3" x={10} y={12.6} />
-      <C name="C_ENCODER_BULK" {...c1u} dnp a="V3V3" x={11.6} y={12.6} />
+      <C name="C_ENCODER" {...c100n} a="V3V3" x={10} y={12.6} />
+      <C name="C_ENCODER_BULK" {...c1u} a="V3V3" x={11.6} y={12.6} />
       <R name="R_ENC_SDA" {...r5k1} a="SWDIO_SDA" b="V3V3" x={15} y={14.2} />
       <R name="R_ENC_SCL" {...r5k1} a="SWCLK_SCL" b="V3V3" x={15} y={13.2} />
-      <T t="R_ENC_SDA / R_ENC_SCL 5.1 k are fitted: they also hold the SWD lines in a known state." x={0.6} y={8.4} />
+      <T t="R_ENC_SDA / R_ENC_SCL 5.1 k I2C pull-ups also hold the SWD lines in a known state. Needs a diametric magnet on the motor shaft end." x={0.6} y={8.4} />
     </schematicsheet>
   </board>
 )
