@@ -77,7 +77,7 @@ export default () => (
       connections={nets({ ...usbGnd, VBUS1: "PD_VBUS", VBUS2: "PD_VBUS", CC1: "PD_CC1", CC2: "PD_CC2" })} />
       <R name="R_PD_CC1" {...r5k1} a="PD_CC1" b="GND" x={8.4} y={16.2} />
       <R name="R_PD_CC2" {...r5k1} a="PD_CC2" b="GND" x={8.4} y={15.2} />
-      <fuse name="F_PWR" currentRating="3A" voltageRating="72V" {...part("F_PWR")} {...grid()} schX={4.2} schY={11} connections={nets({ pin1: "PD_VBUS", pin2: "VFUSED" })} />
+      <fuse name="F_PWR" currentRating="3A" voltageRating="72V" {...part("F_PWR")} cadModel={lcscModel("C52988551")} {...grid()} schX={4.2} schY={11} connections={nets({ pin1: "PD_VBUS", pin2: "VFUSED" })} />
       <diode name="D_BLOCK" schottky {...sevDiode("C2891718", "SS34", "diode_p4mm_pw2mm_ph1.8mm_rounded0_cyw6.5mm_cyh3.15mm_cathodepin1")} {...grid()} schX={7.4} schY={11} connections={nets({ anode: "VFUSED", cathode: "VMOTOR" })} />
       <C name="C_BULK" v="47uF" k="C_BULK" max={35} a="VMOTOR" x={9.8} y={9.6} />
       <C name="C_VM1" {...c1u50} a="VMOTOR" x={11.2} y={9.6} />
@@ -219,7 +219,7 @@ export default () => (
     <schematicsheet name="07 Shaft encoder" displayName="Shaft encoder" sheetIndex={6} sheetSize="A4">
       <Frame i={7} title="Shaft encoder" sub="AS5600 magnetic angle sensor on the motor axis, bottom side. Fitted (the board is assembled on both sides anyway)" />
       <Sec x={0.6} t="Shaft encoder" d="I2C on the SWD pins (PC18 SDA, PC19 SCL), address 0x36; 3.3 V supply, VDD5V tied to VDD3V3 as the datasheet allows" />
-      <chip name="U_ENCODER" {...power(["VDD5V", "VDD3V3"], ["GND"])} {...part("U_ENCODER", "C499458", "AS5600-ASOT")} pinLabels={labels("U_ENCODER")} noConnect={["OUT", "PGO"]} {...grid()} schX={5} schY={13.4}
+      <chip name="U_ENCODER" {...power(["VDD5V", "VDD3V3"], ["GND"])} {...part("U_ENCODER", "C499458", "AS5600-ASOT")} cadModel={lcscModel("C499458")} pinLabels={labels("U_ENCODER")} noConnect={["OUT", "PGO"]} {...grid()} schX={5} schY={13.4}
       schPinArrangement={{ leftSide: { direction: "top-to-bottom", pins: ["VDD5V", "VDD3V3", "DIR", "GND"] }, rightSide: { direction: "top-to-bottom", pins: ["SDA", "SCL", "OUT", "PGO"] } }}
       connections={nets({ VDD5V: "V3V3", VDD3V3: "V3V3", GND: "GND", DIR: "GND", SDA: "SWDIO_SDA", SCL: "SWCLK_SCL" })} />
       <C name="C_ENCODER" {...c100n} a="V3V3" x={10} y={12.6} />
