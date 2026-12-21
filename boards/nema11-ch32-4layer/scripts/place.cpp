@@ -13,6 +13,7 @@ D self(int i){Comp&c=C[i];if(c.fix==1)return 0;R b=box(c,0);D m=(i==KM||i==KD)?1
  r*=3;
  if(c.bot){R q=box(c,0.15);for(auto&o:O)r+=ov(q,{o[0],o[1],o[2],o[3]});
 }
+ {R q=box(c,0.1);r+=ov(q,{-1.5,10.3,1.5,12.5})*4;}   // lid-screw notch between the USB ports
  for(int s=-1;s<2;s+=2){D dx=max(max(b.a-11.5*s,0.),11.5*s-b.c),dy=max(max(b.b+11.5,0.),-11.5-b.d),h=hypot(dx,dy);if(h<2.85)r+=(2.85-h)*1.5+.1;}
  for(int k:{KD})if(c.bot){Comp&u=C[k];D h=k==KD?1.05:.85;r+=ov(box(c,.2),{u.x-h,u.y-h,u.x+h,u.y+h});}
  return r;}

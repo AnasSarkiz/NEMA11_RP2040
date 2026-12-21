@@ -75,6 +75,7 @@ for e in d:
       if 'layer' in e: e['layer']=L2(b)
       if t=='pcb_port' and len(e['layers'])==1: e['layers']=[L2(b)]
       turn=round((r-old[c][2])/90)%2
+      if t=='pcb_courtyard_rect' and turn: e['width'],e['height']=e['height'],e['width']   # courtyard rects from footprint strings turn with the part
       if t in('pcb_smtpad','pcb_solder_paste') and 'width' in e and turn:
         if e['shape'] in('rect','pill') : e['width'],e['height']=e['height'],e['width']
         else: e['ccw_rotation']=(e['ccw_rotation']+90)%180
@@ -173,7 +174,7 @@ for i,(x,y) in enumerate(((-S,-S),(S,-S))):
 # ---- port labels (bottom, knockout) and silkscreen kept off pads
 sys.path.insert(0,'scripts')
 import silkclip
-out=[e for e in out if not(e['type']=='pcb_silkscreen_text' and e['text']=='U_ENCODER') and not(e['type'].startswith('pcb_silkscreen') and (not e.get('pcb_component_id') or pc.get(e['pcb_component_id'],'').startswith('TP_')))]
+out=[e for e in out if not(e['type']=='pcb_silkscreen_text' and e['text'] in set(pc.values())|{'U_ENCODER'}) and not(e['type'].startswith('pcb_silkscreen') and (not e.get('pcb_component_id') or pc.get(e['pcb_component_id'],'').startswith('TP_')))]
 for i,(tx,x,y) in enumerate((('POWER',6.425,9.4),('DATA',-5.6,11.2))):
   out.append(dict(type='pcb_silkscreen_text',pcb_silkscreen_text_id=f'port_label_{i}',anchor_alignment='center',anchor_position=dict(x=x,y=y),font='tscircuit2024',font_size=.9,layer='bottom',text=tx,ccw_rotation=0,pcb_component_id=None,subcircuit_id=SUB,is_knockout=True,knockout_padding=dict(left=.2,right=.2,top=.2,bottom=.2)))
 bx=silkclip.pad_boxes(out)
@@ -196,7 +197,7 @@ sb=[g for l,g in silkseg if l=='bottom']; stree=STRtree(sb)
 def tw(t,s): return len(t)*s*.62/2+.08
 for e in out:
   if e['type']=='pcb_silkscreen_text': p=e['anchor_position'];placed.append((e['layer'],p['x'],p['y'],tw(e['text'],e['font_size'])+.25,e['font_size']/2+.25))
-for n_,tx in (('TP_BOOT','BOOT'),('TP_RST','RST'),('TP_SWDIO','DIO'),('TP_SWCLK','CLK'),('TP_3V3','3V3'),('TP_GND','GND'),('TP_BOOT_DP','DP')):
+for n_,tx in (('TP_RST','RST'),('TP_SWDIO','DIO'),('TP_SWCLK','CLK'),('TP_3V3','3V3'),('TP_GND','GND')):
   X,Y,_,_=pl[n_]; best=None
   for s in(.8,.7,.6):
     for a90 in(0,90):
@@ -247,4 +248,5 @@ for layer in LN:
   for g in sorted(keep,key=lambda g:-g.area):
     ring=lambda r:dict(vertices=[dict(x=round(x,4),y=round(y,4)) for x,y in list(r.coords)[:-1]])
     out.append(dict(type='pcb_copper_pour',shape='brep',pcb_copper_pour_id=f'gnd_{layer}_{np}',layer=layer,covered_with_solder_mask=True,brep_shape=dict(outer_ring=ring(g.exterior),inner_rings=[ring(r) for r in g.interiors]),source_net_id=netid['GND'],source_trace_id=trn.get(netid['GND']),subcircuit_connectivity_map_key=key['GND'],subcircuit_id=SUB)); np+=1
+import schfix; out,nfix=schfix.fix(out); print('schematic: A4 frames centred, long wires replaced by labels:',nfix)
 json.dump(out,open(sys.argv[3],'w'))

@@ -64,6 +64,7 @@ int main(int ac,char**av){ifstream f(av[1]);int n;f>>n;T.resize(n);for(auto&t:T)
  for(int a=0;a<2;a++){for(int b=0;b<2;b++)dTT[a][b]=disc(HW[a]+HW[b]+CL+M);dTV[a]=disc(HW[a]+VR+CL+M);dVT[a]=dTV[a];}dVV=disc(2*VR+CL+M);
  for(int k=0;k<2;k++)for(int l=0;l<NL;l++)mkA[k][l].assign(NC,0);mkV.assign(NC,0);
  for(int c=0;c<NC;c++){D x=cx(c),y=cy(c),e=HB-max(fabs(x),fabs(y));for(int l=0;l<NL;l++)for(int k=0;k<2;k++)if(e<.25+HW[k]-1e-6)stT[k][l][c]=-1;if(e<.25+VR-1e-6)stV[c]=-1;
+  {D nd=y>11.65?fabs(x)-1.2:hypot(x,y-11.65)-1.2;for(int l=0;l<NL;l++)for(int k=0;k<2;k++)if(nd<.25+HW[k])stT[k][l][c]=-1;if(nd<.25+VR)stV[c]=-1;}   // lid-screw notch
   D hd=hypot(fabs(x)-11.5,y+11.5);for(int l=0;l<NL;l++)for(int k=0;k<2;k++)if(hd<2.8+HW[k])stT[k][l][c]=-1;if(hd<2.8+VR)stV[c]=-1;
   for(auto&h:H){D d=hypot(x-h[0],y-h[1])-h[2]/2;for(int l=0;l<NL;l++)for(int k=0;k<2;k++)if(d<.2+HW[k])stT[k][l][c]=-1;if(d<.25+VR)stV[c]=-1;}}
  for(auto&p:P){int nid=p.net>=0?p.net+1:-1;D R=.8;int a=max(0.,floor((p.x-p.w/2-R+HB)/G)),b=min(N-1.,ceil((p.x+p.w/2+R+HB)/G)),c0=max(0.,floor((p.y-p.h/2-R+HB)/G)),d=min(N-1.,ceil((p.y+p.h/2+R+HB)/G));

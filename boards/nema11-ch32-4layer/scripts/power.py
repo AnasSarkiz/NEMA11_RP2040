@@ -34,7 +34,7 @@ def solve(net,pairs):
   for a,b,r in E: g=1/r; G[a,a]+=g;G[b,b]+=g;G[a,b]-=g;G[b,a]-=g
   G+=np.eye(n)*1e-9; Z=np.linalg.inv(G); return {f'{a} > {b}':round(Z[T[a],T[a]]+Z[T[b],T[b]]-2*Z[T[a],T[b]],1) for a,b in pairs}
 out={}
-for net,P in (('PD_VBUS',[('J_PD.VBUS1','F_PWR.pin1')]),('VFUSED',[('F_PWR.pin2','D_BLOCK.pin1')]),('VMOTOR',[('D_BLOCK.pin2','C_BULK.pin1'),('C_BULK.pin1','U_DRV.VMA'),('C_BULK.pin1','U_DRV.VMB'),('C_VMA.pin1','U_DRV.VMA'),('C_VMB.pin1','U_DRV.VMB'),('C_VM1.pin1','U_DRV.VMA'),('C_VM2.pin1','U_DRV.VMB')]),('ISEN_A',[('U_DRV.ISENA','R_ISEN_A.pin1')]),('ISEN_B',[('U_DRV.ISENB','R_ISEN_B.pin1')]),('A_PLUS',[('U_DRV.AOUT1','J_MOTOR.A_PLUS')]),('A_MINUS',[('U_DRV.AOUT2','J_MOTOR.A_MINUS')]),('B_PLUS',[('U_DRV.BOUT1','J_MOTOR.B_PLUS')]),('B_MINUS',[('U_DRV.BOUT2','J_MOTOR.B_MINUS')])): out.update(solve(net,P))
+for net,P in (('PD_VBUS',[('J_PD.VBUS1','F_PWR.pin1')]),('VFUSED',[('F_PWR.pin2','D_BLOCK.anode')]),('VMOTOR',[('D_BLOCK.cathode','C_BULK.pin1'),('C_BULK.pin1','U_DRV.VMA'),('C_BULK.pin1','U_DRV.VMB'),('C_VMA.pin1','U_DRV.VMA'),('C_VMB.pin1','U_DRV.VMB'),('C_VM1.pin1','U_DRV.VMA'),('C_VM2.pin1','U_DRV.VMB')]),('ISEN_A',[('U_DRV.ISENA','R_ISEN_A.pin1')]),('ISEN_B',[('U_DRV.ISENB','R_ISEN_B.pin1')]),('A_PLUS',[('U_DRV.AOUT1','J_MOTOR.A_PLUS')]),('A_MINUS',[('U_DRV.AOUT2','J_MOTOR.A_MINUS')]),('B_PLUS',[('U_DRV.BOUT1','J_MOTOR.B_PLUS')]),('B_MINUS',[('U_DRV.BOUT2','J_MOTOR.B_MINUS')])): out.update(solve(net,P))
 if len(sys.argv)>3: print('score %.1f'%(sum(out.values())+2*out['C_BULK.pin1 > U_DRV.VMA']+2*out['C_BULK.pin1 > U_DRV.VMB']),sys.argv[2],{k.split(' > ')[0].split('.')[0]+'>'+k.split('.')[-1]:v for k,v in out.items()})
 else:
   for k,v in out.items(): print(f'{v:6.1f} mOhm  {k}')
