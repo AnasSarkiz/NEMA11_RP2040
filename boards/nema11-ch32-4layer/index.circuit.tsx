@@ -30,7 +30,7 @@ const R = ({ name, v, jlc, mpn, a, b, x, y, k = "R_CC1", rot = 0 }: any) =>
 const C = ({ name, v, jlc, mpn, a, b = "GND", x, y, k = "C_CP", max, dnp }: any) =>
   <capacitor name={name} capacitance={v} maxVoltageRating={max} doNotPlace={dnp} {...part(k, jlc, mpn)} {...grid()} schX={x} schY={y} schRotation={-90} connections={nets({ pin1: a, pin2: b })} />
 const c100n = { v: "100nF", jlc: "C1525", mpn: "CL05B104KO5NNNC" }, c100n50 = { v: "100nF", max: 50 }
-const c1u = { v: "1uF", jlc: "C52923", mpn: "CL05A105KA5NQNC" }, c1u50 = { v: "1uF", k: "C_PD", max: 50 }, c10n = { v: "10nF", jlc: "C15195", mpn: "CL05B103KB5NNNC" }
+const c1u = { v: "1uF", jlc: "C52923", mpn: "CL05A105KA5NQNC" }, c1u50 = { v: "1uF", k: "C_PD", max: 50, jlc: "C7472958", mpn: "HGC0603R5105K500NTHJ" }, c10n = { v: "10nF", jlc: "C15195", mpn: "CL05B103KB5NNNC" }
 const r10k = { v: "10k", jlc: "C25744", mpn: "0402WGF1002TCE" }, r1k = { v: "1k", jlc: "C11702", mpn: "0402WGF1001TCE" }, r5k1 = { v: "5.1k" }, r100k = { v: "100k", jlc: "C25741", mpn: "0402WGF1003TCE" }
 const TP = ({ name, net, x, y }: any) =>
   <testpoint doNotPlace name={name} footprintVariant="pad" padDiameter="1.1mm" footprint={foot("TP_GND")} {...grid()} schX={x} schY={y} connections={nets({ pin1: net })} />
@@ -47,23 +47,27 @@ const usbSides = (right: boolean) => ({
   rightSide: { direction: "top-to-bottom" as const, pins: ["SBU1", "SBU2", "GND1", "GND2", "EH1", "EH2", "EH3", "EH4"] },
 })
 
+// Parts as on seveibar/nema17-usb-stepper v0.6.3 (JLCPCB numbers and land patterns from its imports/)
+// supplier 3D model from the tscircuit model server, by LCSC number (the same models tscircuit.com shows for these parts)
+const lcscModel = (c: string) => ({ objUrl: `https://modelcdn.tscircuit.com/easyeda_models/assets/${c}.obj?cachebust_origin=`, stepUrl: `https://modelcdn.tscircuit.com/easyeda_models/assets/${c}.step?cachebust_origin=` })
+const sevDiode = (jlc: string, mpn: string, footprint: string) => ({ cadModel: lcscModel(jlc), pinLabels: { pin1: ["cathode", "neg"], pin2: ["anode", "pos"] } as any, supplierPartNumbers: { jlcpcb: [jlc] }, manufacturerPartNumber: mpn, footprint })
+const D1N4148W = () => sevDiode("C81598", "1N4148W", "diode_p3.4699mm_pw1.1mm_ph1mm_rounded0_cyw5.0699mm_cyh2.1mm_cathodepin1")
+const ldoPins = { pin1: "GND", pin2: "VIN", pin3: "VOUT", pin4: "TAB" } as any
 export default () => (
   <board width="24.6mm" height="24.6mm" layers={4} thickness="1.6mm" routingDisabled schAutoLayoutEnabled={false} minTraceWidth={0.15}>
     {["GND", "V3V3", "VSYS", "DATA_VBUS", "PD_VBUS", "VFUSED", "VMOTOR"].map((s) => <net key={s} name={s} isGroundNet={s === "GND"} isPowerNet={s !== "GND"} />)}
     <T t="NEMA11 USB-C STEPPER CONTROLLER  CH32X035 + SS8812T" x={-19} y={14.6} s={0.45} />
-    <T t={"Motor 11HS12-0674S: 0.67 A per phase. Hardware ceiling 0.66 A peak = 3.3 V x 10k/(30k+10k) / (5 x 0.25 ohm). SS8812T needs VM of 8.2 V or more: use a 9, 12, 15 or 20 V USB-PD supply. 3.3 V comes from an AP63200 buck (3.8 to 32 V in), so 20 V does not overheat it."} x={-19} y={13.9} s={0.22} />
+    <T t={"Motor 11HS12-0674S: 0.67 A per phase. Hardware ceiling 0.66 A peak = 3.3 V x 10k/(30k+10k) / (5 x 0.25 ohm). SS8812T needs VM of 8.2 V or more: use a 9, 12, 15 or 20 V USB-PD supply. Same circuit and parts as seveibar/nema17-usb-stepper v0.6.3 apart from the current limit, connectors, power LED, NTC part, a 47 uF bulk cap and a 5 mm buzzer with driver (no room for the 100 uF cap or 9 mm piezo)."} x={-19} y={13.9} s={0.22} />
 
     <T t="DATA USB-C" x={-19} y={12.9} />
     <chip name="J_DATA" {...part("J_DATA")} pinLabels={usbPins} noConnect={["SBU1", "SBU2"]} {...grid()} schX={-15.4} schY={10.4} schPinArrangement={usbSides(false)}
       connections={nets({ ...usbGnd, VBUS1: "DATA_VBUS", VBUS2: "DATA_VBUS", CC1: "DATA_CC1", CC2: "DATA_CC2", DP1: "USB_DP", DP2: "USB_DP", DM1: "USB_DM", DM2: "USB_DM" })} />
-    <chip name="U_ESD" {...power(["VBUS"], ["GND"])} {...part("U_ESD")} pinLabels={labels("U_ESD")} {...grid()} schX={-10} schY={11.4}
-      schPinArrangement={{ leftSide: { direction: "top-to-bottom", pins: ["DP1", "GND", "DM1"] }, rightSide: { direction: "top-to-bottom", pins: ["DP2", "VBUS", "DM2"] } }}
-      connections={nets({ DP1: "USB_DP", DP2: "USB_DP", DM1: "USB_DM", DM2: "USB_DM", VBUS: "DATA_VBUS", GND: "GND" })} />
-    <C name="C_ESD" {...c100n} a="DATA_VBUS" x={-6.6} y={11.4} />
     <R name="R_CC1" {...r5k1} a="DATA_CC1" b="GND" x={-10} y={9.4} />
     <R name="R_CC2" {...r5k1} a="DATA_CC2" b="GND" x={-10} y={8.4} />
     <R name="R_DP_PD" {...r100k} a="USB_DP" b="GND" x={-6.2} y={9.4} />
-    <R name="R_BOOT" {...r1k} a="V3V3" b="BOOT_PAD" x={-6.2} y={8.4} />
+    <R name="R_BOOT" {...r1k} a="V3V3" b="BOOT_SW" x={-6.2} y={8.4} />
+    <pushbutton name="SW_BOOT" supplierPartNumbers={{ jlcpcb: ["C318884"] }} cadModel={lcscModel("C318884")} manufacturerPartNumber="TS-1187A-B-A-B" footprint="smdpushbutton4_px6mm_py3.7mm_pw1mm_ph0.75mm"
+      pinLabels={{ pin1: ["A"], pin2: ["B"], pin3: ["C"], pin4: ["D"] } as any} internallyConnectedPins={[["A", "B"], ["C", "D"]]} {...grid()} schX={-3.4} schY={8.4} connections={nets({ A: "BOOT_SW", C: "USB_DP" })} />
 
     <T t="POWER USB-C (USB-PD by the MCU) AND MOTOR SUPPLY" x={-19} y={6.9} />
     <chip name="J_PD" {...part("J_DATA")} pinLabels={usbPins} noConnect={["SBU1", "SBU2", "DP1", "DP2", "DM1", "DM2"]} {...grid()} schX={-15.4} schY={4.4} schPinArrangement={usbSides(false)}
@@ -71,8 +75,8 @@ export default () => (
     <R name="R_PD_CC1" {...r5k1} a="PD_CC1" b="GND" x={-10} y={5.9} />
     <R name="R_PD_CC2" {...r5k1} a="PD_CC2" b="GND" x={-10} y={4.9} />
     <fuse name="F_PWR" currentRating="3A" voltageRating="72V" {...part("F_PWR")} {...grid()} schX={-10} schY={3.7} connections={nets({ pin1: "PD_VBUS", pin2: "VFUSED" })} />
-    <diode name="D_BLOCK" schottky {...part("D_DATA")} {...pol("D_DATA")} {...grid()} schX={-6.2} schY={3.7} connections={nets({ pin1: "VFUSED", pin2: "VMOTOR" })} />
-    <chip name="D_TVS" {...part("D_TVS")} pinLabels={{ pin1: "pin1", pin2: "pin2" } as any} {...grid()} schX={-10} schY={2.2} connections={nets({ pin1: "GND", pin2: "VMOTOR" })} />
+    <diode name="D_BLOCK" schottky {...sevDiode("C2891718", "SS34", "diode_p4mm_pw2mm_ph1.8mm_rounded0_cyw6.5mm_cyh3.15mm_cathodepin1")} {...grid()} schX={-6.2} schY={3.7} connections={nets({ anode: "VFUSED", cathode: "VMOTOR" })} />
+    <chip name="D_TVS" supplierPartNumbers={{ jlcpcb: ["C2842387"] }} cadModel={lcscModel("C2842387")} manufacturerPartNumber="SMAJ22CA" footprint="smdpads2_p4.3998mm_pw2mm_ph2mm_cyw6.8998mm_cyh3.1mm" pinLabels={{ pin1: "pin1", pin2: "pin2" } as any} {...grid()} schX={-10} schY={2.2} connections={nets({ pin1: "VMOTOR", pin2: "GND" })} />
     <C name="C_BULK" v="47uF" k="C_BULK" max={35} a="VMOTOR" x={-6.8} y={1.9} />
     <C name="C_VM1" {...c1u50} a="VMOTOR" x={-5.2} y={1.9} />
     <C name="C_VM2" {...c1u50} a="VMOTOR" x={-3.6} y={1.9} />
@@ -80,19 +84,14 @@ export default () => (
     <R name="R_VBUS_BOT" {...r10k} a="VBUS_SENSE" b="GND" x={-6.2} y={4.9} />
     <C name="C_VBUS_SENSE" {...c100n} a="VBUS_SENSE" x={-3.2} y={5.4} />
 
-    <T t="3.3 V LOGIC SUPPLY, FROM EITHER PORT (BUCK, 3.8-32 V IN)" x={-19} y={-0.1} />
-    <diode name="D_VBUS" {...part("D_BUZZER", "C2128", "1N4148WS")} {...pol("D_BUZZER")} {...grid()} schX={-16.8} schY={-1.4} connections={nets({ pin1: "DATA_VBUS", pin2: "VSYS" })} />
-    <diode name="D_VM" {...part("D_BUZZER", "C2128", "1N4148WS")} {...pol("D_BUZZER")} {...grid()} schX={-16.8} schY={-2.6} connections={nets({ pin1: "VFUSED", pin2: "VSYS" })} />
-    <C name="C_BUCK_IN" v="10uF" k="C_BUCK_IN" max={50} a="VSYS" x={-13.6} y={-2} />
-    <chip name="U_BUCK" {...power(["VIN"], ["GND"])} {...part("U_BUCK")} pinLabels={labels("U_BUCK")} {...grid()} schX={-10.4} schY={-1.8}
-      schPinArrangement={{ leftSide: { direction: "top-to-bottom", pins: ["VIN", "EN", "GND"] }, rightSide: { direction: "top-to-bottom", pins: ["BST", "SW", "FB"] } }}
-      connections={nets({ VIN: "VSYS", EN: "VSYS", GND: "GND", BST: "BUCK_BST", SW: "BUCK_SW", FB: "BUCK_FB" })} />
-    <C name="C_BOOTSTRAP" {...c100n} a="BUCK_BST" b="BUCK_SW" x={-8.2} y={-0.6} />
-    <inductor name="L_BUCK" inductance="4.7uH" {...part("L_BUCK")} {...grid()} schX={-6.6} schY={-1.4} connections={nets({ pin1: "BUCK_SW", pin2: "V3V3" })} />
-    <R name="R_FB_TOP" v="47k" jlc="C25792" mpn="0402WGF4702TCE" a="V3V3" b="BUCK_FB" x={-8.2} y={-3.2} />
-    <R name="R_FB_BOT" v="15k" jlc="C25756" mpn="0402WGF1502TCE" a="BUCK_FB" b="GND" x={-8.2} y={-4.4} />
-    <C name="C_BUCK_OUT1" v="22uF" k="C_BUCK_OUT1" a="V3V3" x={-5.4} y={-4.4} />
-    <C name="C_BUCK_OUT2" v="22uF" k="C_BUCK_OUT1" a="V3V3" x={-4.2} y={-4.4} />
+    <T t="3.3 V LOGIC SUPPLY, FROM EITHER PORT (HT7533-1, 30 V IN)" x={-19} y={-0.1} />
+    <diode name="D_VBUS" {...D1N4148W()} {...grid()} schX={-16.8} schY={-1.4} connections={nets({ anode: "DATA_VBUS", cathode: "VSYS" })} />
+    <diode name="D_VM" {...D1N4148W()} {...grid()} schX={-16.8} schY={-2.6} connections={nets({ anode: "VFUSED", cathode: "VSYS" })} />
+    <C name="C_VSYS" {...c1u50} a="VSYS" x={-13.6} y={-2} />
+    <chip name="U_LDO" {...power(["VIN"], ["GND"])} {...part("U_LDO")} pinLabels={ldoPins} {...grid()} schX={-10.4} schY={-1.8}
+      schPinArrangement={{ leftSide: { direction: "top-to-bottom", pins: ["VIN", "TAB"] }, rightSide: { direction: "top-to-bottom", pins: ["VOUT", "GND"] } }}
+      connections={nets({ GND: "GND", VIN: "VSYS", TAB: "VSYS", VOUT: "V3V3" })} />
+    <C name="C_3V3" v="10uF" k="C_PD" jlc="C33546003" mpn="HGC0603R5106K100NTHJ" a="V3V3" x={-7.2} y={-2} />
     <led name="D_PWR" color="red" {...part("D_PWR")} {...pol("D_PWR")} {...grid()} schX={-3.6} schY={-2.6} connections={nets({ pin1: "PWR_LED_A", pin2: "GND" })} />
     <R name="R_PWR_LED" v="330" jlc="C25104" mpn="0402WGF3300TCE" a="V3V3" b="PWR_LED_A" x={-3.6} y={-1.4} />
 
@@ -142,13 +141,20 @@ export default () => (
     </React.Fragment>)}
 
     <T t="STATUS LED AND BUZZER" x={10.4} y={0.7} />
-    <chip name="D_STATUS" {...part("D_STATUS")} pinLabels={labels("D_STATUS")} {...grid()} schX={12.2} schY={-1}
-      schPinArrangement={{ leftSide: { direction: "top-to-bottom", pins: ["_POS"] }, rightSide: { direction: "top-to-bottom", pins: ["R_NEG", "G_NEG", "B_NEG"] } }}
-      connections={nets({ _POS: "V3V3", R_NEG: "LED_R_K", G_NEG: "LED_G_K", B_NEG: "LED_B_K" })} />
-    <R name="R_LED_R" v="470" jlc="C25117" mpn="0402WGF4700TCE" a="LED_R_K" b="LED_R" x={17} y={-0.2} />
-    <R name="R_LED_G" v="100" jlc="C25076" mpn="0402WGF1000TCE" a="LED_G_K" b="LED_G" x={17} y={-1.1} />
-    <R name="R_LED_B" v="100" jlc="C25076" mpn="0402WGF1000TCE" a="LED_B_K" b="LED_B" x={17} y={-2} />
-    <R name="R_BUZZER" v="47" k="C_PD" jlc="C23182" mpn="0603WAF470JT5E" a="V3V3" b="BUZZER_P" x={11.8} y={-3.6} />
+    <chip name="D_STATUS" supplierPartNumbers={{ jlcpcb: ["C52212029"] }} cadModel={lcscModel("C52212029")} manufacturerPartNumber="NH-B1515RGBA-GF" pinLabels={{ pin1: ["RED"], pin2: ["_POS"], pin3: ["BLUE"], pin4: ["GREEN"] } as any} {...grid()} schX={12.2} schY={-1}
+      schPinArrangement={{ leftSide: { direction: "top-to-bottom", pins: ["_POS"] }, rightSide: { direction: "top-to-bottom", pins: ["RED", "GREEN", "BLUE"] } }}
+      footprint={<footprint>
+        <smtpad portHints={["pin1"]} pcbX="0.8001mm" pcbY="-0.399923mm" width="0.8mm" height="0.4mm" shape="rect" />
+        <smtpad portHints={["pin4"]} pcbX="0.8001mm" pcbY="0.399923mm" width="0.8mm" height="0.4mm" shape="rect" />
+        <smtpad portHints={["pin3"]} pcbX="-0.8001mm" pcbY="0.399923mm" width="0.8mm" height="0.4mm" shape="rect" />
+        <smtpad portHints={["pin2"]} pcbX="-0.8001mm" pcbY="-0.399923mm" width="0.8mm" height="0.4mm" shape="rect" />
+        <silkscreenpath route={[{ x: -0.762, y: -0.8026 }, { x: 0.762, y: -0.8026 }]} />
+        <silkscreenpath route={[{ x: 0.762, y: 0.8027 }, { x: -0.762, y: 0.8027 }]} />
+        <courtyardoutline outline={[{ x: -1.45, y: 1 }, { x: 1.45, y: 1 }, { x: 1.45, y: -1 }, { x: -1.45, y: -1 }, { x: -1.45, y: 1 }]} />
+      </footprint>}
+      connections={nets({ _POS: "V3V3", RED: "LED_R_K", GREEN: "LED_G_K", BLUE: "LED_B_K" })} />
+    {(["R", "G", "B"] as const).map((c, i) => <R key={c} name={`R_LED_${c}`} v="330" jlc="C25104" mpn="0402WGF3300TCE" a={`LED_${c}_K`} b={`LED_${c}`} x={17} y={-0.2 - 0.9 * i} />)}
+    <R name="R_BUZZER" v="100" k="C_PD" jlc="C22775" mpn="0603WAF1000T5E" a="V3V3" b="BUZZER_P" x={11.8} y={-3.6} />
     <C name="C_BUZZER" v="10uF" k="C_BUZZER" a="V3V3" x={14} y={-3.8} />
     <chip name="BZ1" {...part("BZ1")} pinLabels={{ pin1: "pin1", pin2: "pin2", pin3: "pin3" } as any} noConnect={["pin3"]} {...grid()} schX={18.6} schY={-3.6} connections={nets({ pin1: "BUZZER_P", pin2: "BUZZER_SINK" })} />
     <diode name="D_BUZZER" schottky {...part("D_BUZZER")} {...pol("D_BUZZER")} {...grid()} schX={11.8} schY={-5} connections={nets({ pin1: "BUZZER_SINK", pin2: "BUZZER_P" })} />
@@ -157,7 +163,6 @@ export default () => (
       connections={nets({ pin1: "BUZZER_GATE", pin2: "BUZZER_SINK", pin3: "GND" })} />
     <R name="R_BUZZER_GATE" v="100" jlc="C25076" mpn="0402WGF1000TCE" a="BUZZER_PWM" b="BUZZER_GATE" x={11.8} y={-6.2} />
     <R name="R_BUZZER_PD" {...r100k} a="BUZZER_GATE" b="GND" x={17} y={-6.8} />
-
     <T t="OPTIONAL SHAFT ENCODER (AS5600, NOT FITTED)" x={-19} y={-4.1} />
     <chip name="U_ENCODER" {...power(["VDD5V", "VDD3V3"], ["GND"])} doNotPlace {...part("U_ENCODER")} pinLabels={labels("U_ENCODER")} noConnect={["OUT", "PGO"]} {...grid()} schX={-15.6} schY={-6}
       schPinArrangement={{ leftSide: { direction: "top-to-bottom", pins: ["VDD5V", "VDD3V3", "DIR", "GND"] }, rightSide: { direction: "top-to-bottom", pins: ["SDA", "SCL", "OUT", "PGO"] } }}
@@ -173,8 +178,5 @@ export default () => (
     <TP name="TP_SWCLK" net="SWCLK_SCL" x={0.6} y={-7} />
     <TP name="TP_RST" net="RST" x={4} y={-5.2} />
     <TP name="TP_GND" net="GND" x={4} y={-6.1} />
-    <TP name="TP_BOOT" net="BOOT_PAD" x={7.4} y={-5.2} />
-    <TP name="TP_BOOT_DP" net="USB_DP" x={7.4} y={-6.1} />
-    <T t="Short BOOT to DP while plugging in DATA to start the USB bootloader." x={5.6} y={-7} s={0.18} />
   </board>
 )

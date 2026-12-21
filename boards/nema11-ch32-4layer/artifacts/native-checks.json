@@ -1,5 +1,7 @@
 {
- "checkEachPcbTraceNonOverlapping": [],
+ "checkEachPcbTraceNonOverlapping": [
+  "PCB trace .J_DATA > .GND1 to net.GND overlaps with pcb_keepout \"M2.5 motor screw column and head\" (accidental contact)"
+ ],
  "checkPadPadClearance": [],
  "checkPadTraceClearance": [],
  "checkViaPadClearance": [],
@@ -8,7 +10,6 @@
  "checkSameNetViaSpacing": [],
  "checkHoleTraceClearance": [],
  "checkViasInPads": [
-  "Via hole at (-3.85mm, -3.75mm) overlaps SMD pad U_DRV.BI0 at (-3.83mm, -4.40mm)",
   "Via hole at (-3.45mm, -6.55mm) overlaps SMD pad R_ISEN_A.pin2 at (-3.05mm, -6.02mm)",
   "Via hole at (-1.60mm, -8.20mm) overlaps SMD pad U_DRV.EP at (-0.90mm, -7.25mm)",
   "Via hole at (-1.60mm, -7.25mm) overlaps SMD pad U_DRV.EP at (-0.90mm, -7.25mm)",
@@ -16,12 +17,13 @@
   "Via hole at (-0.90mm, -8.20mm) overlaps SMD pad U_DRV.EP at (-0.90mm, -7.25mm)",
   "Via hole at (-0.90mm, -7.25mm) overlaps SMD pad U_DRV.EP at (-0.90mm, -7.25mm)",
   "Via hole at (-0.90mm, -6.30mm) overlaps SMD pad U_DRV.EP at (-0.90mm, -7.25mm)",
+  "Via hole at (-0.20mm, -8.20mm) overlaps SMD pad U_DRV.EP at (-0.90mm, -7.25mm)",
   "Via hole at (-0.20mm, -7.25mm) overlaps SMD pad U_DRV.EP at (-0.90mm, -7.25mm)",
   "Via hole at (-0.20mm, -6.30mm) overlaps SMD pad U_DRV.EP at (-0.90mm, -7.25mm)",
   "Via hole at (0.45mm, -7.00mm) overlaps SMD pad U_DRV.EP at (-0.90mm, -7.25mm)",
   "Via hole at (0.45mm, -7.00mm) overlaps SMD pad R_ISEN_B.pin2 at (1.25mm, -6.47mm)",
-  "Via hole at (-3.85mm, -10.25mm) overlaps SMD pad U_DRV.VCP at (-3.83mm, -10.10mm)",
-  "Via hole at (-3.85mm, -10.25mm) overlaps SMD pad C_VCP.pin1 at (-3.72mm, -10.10mm)"
+  "Via hole at (-3.20mm, -10.25mm) overlaps SMD pad U_DRV.VMA at (-3.17mm, -10.10mm)",
+  "Via hole at (-3.20mm, -10.25mm) overlaps SMD pad C_VMA.pin1 at (-3.05mm, -10.13mm)"
  ],
  "checkViasOffBoard": [],
  "checkPcbTracesOutOfBoard": [],
